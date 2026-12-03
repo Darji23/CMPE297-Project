@@ -1,0 +1,75 @@
+{
+  "best_value": 0.7120012965539113,
+  "best_params": {
+    "learning_rate": 6.798962421591133e-05,
+    "batch_size": 16,
+    "weight_decay": 0.030424224295953775,
+    "label_smoothing": 0.10495128632644757
+  },
+  "trials": [
+    {
+      "number": 0,
+      "value": 0.42609905622878874,
+      "learning_rate": 2.368863950364079e-05,
+      "batch_size": 16,
+      "weight_decay": 0.015601864044243652,
+      "label_smoothing": 0.031198904067240532
+    },
+    {
+      "number": 1,
+      "value": 0.2954276013821031,
+      "learning_rate": 1.1430983876313214e-05,
+      "batch_size": 16,
+      "weight_decay": 0.0020584494295802446,
+      "label_smoothing": 0.19398197043239887
+    },
+    {
+      "number": 2,
+      "value": 0.7120012965539113,
+      "learning_rate": 6.798962421591133e-05,
+      "batch_size": 16,
+      "weight_decay": 0.030424224295953775,
+      "label_smoothing": 0.10495128632644757
+    },
+    {
+      "number": 3,
+      "value": 0.3610451876316331,
+      "learning_rate": 2.703616066662e-05,
+      "batch_size": 32,
+      "weight_decay": 0.029214464853521818,
+      "label_smoothing": 0.07327236865873835
+    },
+    {
+      "number": 4,
+      "value": 0.45026479660107427,
+      "learning_rate": 2.858051065806938e-05,
+      "batch_size": 16,
+      "weight_decay": 0.05924145688620425,
+      "label_smoothing": 0.009290082543999545
+    },
+    {
+      "number": 5,
+      "value": 0.36145154458669926,
+      "learning_rate": 4.0508377813296754e-05,
+      "batch_size": 64,
+      "weight_decay": 0.09656320330745594,
+      "label_smoothing": 0.16167946962329224
+    },
+    {
+      "number": 6,
+      "value": 0.3229745670764911,
+      "learning_rate": 2.0165721691808572e-05,
+      "batch_size": 32,
+      "weight_decay": 0.012203823484477884,
+      "label_smoothing": 0.09903538202225404
+    },
+    {
+      "number": 7,
+      "value": 0.2604742648861766,
+      "learning_rate": 1.0824018381500954e-05,
+      "batch_size": 16,
+      "weight_decay": 0.031171107608941095,
+      "label_smoothing": 0.10401360423556216
+    }
+  ]
+}

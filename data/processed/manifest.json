@@ -1,0 +1,62 @@
+{
+  "files": {
+    "test.csv": {
+      "sha256": "c4f6f2a0e05131815035d21d4981d4b4c4c62ef24bb97a0912dd5bf9efb08747",
+      "bytes": 236694
+    },
+    "train.csv": {
+      "sha256": "9c36f11beee276f3963e6b31433c632de72de4740e75dee0e25a20d8d5b90ab9",
+      "bytes": 745898
+    },
+    "train_aug.csv": {
+      "sha256": "8b9f5fb3b1b82717329bb83e21075a07521537ea100acbfc3bc465e5f0449b48",
+      "bytes": 1430424
+    },
+    "val.csv": {
+      "sha256": "f6872b91fdcfb00a3dccfa7f5a7d2f5df6749eaab44fbf5f5287b29a180cb655",
+      "bytes": 81845
+    },
+    "labels.json": {
+      "sha256": "e64b29ebfc59f9bdbf4d4756fadd29669ab8fe623203b66790cce6d1e1b8f5f8",
+      "bytes": 2036
+    }
+  },
+  "num_labels": 77,
+  "rows": {
+    "train": 8992,
+    "train_aug": 16444,
+    "val": 1000,
+    "test": 3079
+  },
+  "leakage_rows_removed": 7,
+  "validation": [
+    {
+      "split": "train_raw",
+      "rows": 10003,
+      "min_chars": 13,
+      "max_chars": 433,
+      "too_short": 0,
+      "too_long": 0,
+      "num_labels": 77,
+      "duplicates": 0,
+      "min_class_count": 35,
+      "max_class_count": 187,
+      "imbalance_ratio": 5.34,
+      "errors": []
+    },
+    {
+      "split": "test_raw",
+      "rows": 3080,
+      "min_chars": 13,
+      "max_chars": 368,
+      "too_short": 0,
+      "too_long": 0,
+      "num_labels": 77,
+      "duplicates": 0,
+      "min_class_count": 40,
+      "max_class_count": 40,
+      "imbalance_ratio": 1.0,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,1155 @@
+variant,query,gold_intent,pred_intent,intent_correct,confidence,escalated,regenerated,gold_in_sources,llm_calls,cost_usd,answer,faithfulness,relevance,completeness,judge_reasoning,latency_intent_agent,latency_retriever_agent,latency_responder_agent,latency_judge_agent
+RAG + agents,I'm not sure why my top up request was denied,top_up_failed,top_up_failed,True,0.9013391733169556,False,False,True,2,0.0,"Sorry about that! A top-up can be denied for a few reasons [My top-up failed]:
+
+- Your card issuer declined the payment
+- The card isn't supported
+- The card details entered were incorrect
+- The top-up would exceed your limits
+
+It can also be reverted if our security checks reject it [My top-up was reverted].
+
+What you can do:
+1. Double-check your card details and try again
+2. Check with your card issuer to see if they blocked it
+3. Try a different card, or top up by bank transfer instead
+
+If the money was taken but the top-up was reverted, it's usually returned to your card within 5 working days [My top-up was reverted]. If it stays pending more than 1 working day, contact us with the date and amount [Top-up is pending].",5,5,5,"Every claim in the answer (reasons for denial, reversion by security checks, 5-working-day refund, pending beyond 1 working day) is directly supported by the cited reference articles, and it gives the customer clear actionable steps to resolve the issue.",11.5,6.9,0.6,0.5
+LLM only (no RAG),I'm not sure why my top up request was denied,top_up_failed,top_up_failed,True,0.9013391733169556,False,False,False,2,0.0,"Sorry about that! Top-up requests are usually denied for a few common reasons:
+
+- **Insufficient funds** in the linked card or account
+- **Limits exceeded** – daily or per-transaction top-up caps
+- **Card issues** – expired, blocked, or incorrect card details
+- **Security checks** – the system flagged the transaction for verification
+- **Account restrictions** – pending verification or compliance review
+
+To find the exact reason, check the notification or transaction details in your app under **Payments → Top-ups** — the denial reason is usually listed there.
+
+If it's still unclear, I'd recommend contacting our support team via the in-app chat or calling the number on your card, and they can review the specific case.
+
+Is there anything else I can help you with?",3,4,3,"The answer correctly cites limits exceeded and card issues from the reference, but invents unsupported reasons (security checks, account restrictions, insufficient funds) and an app path for viewing denial reasons, while omitting the reference's key remedies of checking with the card issuer and topp",17.6,,0.4,0.3
+RAG + agents,I don't think I made this charge on my debit statement.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.9243203997612,False,False,True,2,0.0,"Sorry about the confusion — let's figure it out:
+
+1. **Tap the charge in the app** to see details — it may be a plan fee, foreign-currency or ATM fee, or a hotel/rental pre-authorisation [Unexpected extra charge on my statement].
+2. If it's a **direct debit**, check Account > Direct debits for the company name — companies sometimes use a different name on statements [I don't recognise a direct debit].
+3. If it looks like a **duplicate**, a pending authorisation usually disappears within 7 days [I was charged twice].
+
+If it still looks wrong, contact us in chat with the date and amount, and we'll take it from there.",5,5,4,"All claims (tap the charge, possible fee types, checking Account > Direct debits for company name, pending authorisation disappearing within 7 days, contacting chat with date and amount) are directly supported by the cited articles and the answer addresses the unrecognised charge, though it omits th",11.5,5.4,0.4,0.2
+LLM only (no RAG),I don't think I made this charge on my debit statement.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.9243203997612,True,False,False,2,0.0,"I'm sorry to hear that — let's get this sorted quickly. Here's what to do:
+
+1. **Double-check the details.** Merchant names can appear differently on statements (e.g., a store's parent company). Also check if a family member or authorized user made the purchase.
+2. **Lock your card.** In the SupportPilot app, go to *Cards → Lock* to block new transactions instantly while you investigate.
+3. **Report it.** If you still don't recognize the charge, use *Dispute a Transaction* in the app or contact our 24/7 fraud team. We'll cancel the card, issue a new one, and investigate.
+
+Under our zero-liability policy, you won't be held responsible for unauthorized transactions reported promptly. Would you like help starting a dispute?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents unsupported details (card locking, 'Dispute a Transaction', 24/7 fraud team, zero-liability policy, card cancellation/reissue) and omits the reference's key steps for an unrecognised direct debit (checking Account > Direct debits for the company name and mandate date, cancelling t",11.5,,0.3,0.2
+RAG + agents,What is this charge on my account for a cash withdrawl?,cash_withdrawal_charge,cash_withdrawal_charge,True,0.9338230490684509,False,False,True,2,0.0,"Hi! A cash withdrawal charge can come from a few places:
+
+1. **Our withdrawal fee** – Withdrawals are free up to 200 USD per month. Beyond that, we charge 2% of the amount, with a minimum of 1 USD. You can check your remaining allowance under **Account > Plan**. [Cash withdrawal fees]
+2. **ATM owner's fee** – Some ATM operators add their own separate fee, which is shown on the ATM screen. [Cash withdrawal fees]
+3. **Foreign currency withdrawal** – If you withdrew abroad, the amount is converted using the card network's exchange rate, which can make the total look different. [Wrong exchange rate on a cash withdrawal]
+
+If you don't recognise the withdrawal at all, please freeze your card in the app and report it via ""I don't recognise this"" on the transaction. [I don't recognise a cash withdrawal]",5,5,5,"All claims (200 USD free allowance, 2% fee with 1 USD minimum, ATM owner fee, card network exchange rate, freeze card and report unrecognized transaction) are directly supported by the reference articles, and the answer thoroughly addresses the possible causes of the charge with actionable steps.",15.2,6.5,0.5,0.3
+LLM only (no RAG),What is this charge on my account for a cash withdrawl?,cash_withdrawal_charge,cash_withdrawal_charge,True,0.9338230490684509,True,False,False,2,0.0,"Hi there! Happy to help clarify. While I can't view your specific transactions, here are the most common reasons for a cash withdrawal fee:
+
+- **Out-of-network ATM** – using an ATM outside our fee-free partner network
+- **Free withdrawal limit exceeded** – depending on your account type, you get a set number of free withdrawals per month
+- **International withdrawal** – ATM use abroad often includes a foreign transaction fee
+- **ATM operator surcharge** – some ATM owners charge their own separate fee
+
+To see the exact details, open your app, tap the transaction, and the fee description will appear there. If it still looks off, our support team can review it with you — just say the word and I'll point you in the right direction! 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,2,"The answer invents unsupported fee causes (out-of-network partner network, per-account-type withdrawal counts, international/foreign transaction fees) and omits the actual policy — free up to 200 USD monthly, then 2% with a 1 USD minimum — plus the correct place to check the remaining allowance (Acc",14.3,,0.3,0.2
+RAG + agents,How do I set a new pin?,change_pin,change_pin,True,0.8591060638427734,False,False,True,2,0.0,"Here's how to set a new PIN [Changing your PIN]:
+
+1. Open the app and go to **Cards > Show PIN** if you need to check your current PIN.
+2. Visit any ATM that supports PIN changes.
+3. Select **""PIN services""** and follow the prompts to set your new PIN.
+
+Tips:
+- Choose a PIN that's hard to guess.
+- Never share your PIN with anyone, including our staff.
+
+If your PIN is currently blocked (after 3 wrong attempts), you'll need to unblock it first in the app (**Cards > Unblock PIN**) before changing it [My PIN is blocked].
+
+Anything else I can help with?",5,5,5,"All steps (view PIN in app, use a PIN-change-capable ATM and select 'PIN services'), the security tips, and the blocked-PIN unblocking path are directly supported by the reference articles and fully address the customer's request.",16.9,6.0,0.4,0.3
+LLM only (no RAG),How do I set a new pin?,change_pin,change_pin,True,0.8591060638427734,True,False,False,2,0.0,"Setting a new PIN is quick! Here's how:
+
+1. **Mobile app**: Go to *Cards* → select your card → *Manage PIN* → follow the prompts.
+2. **ATM**: Insert your card, enter your current PIN, then choose *PIN services* → *Change PIN*.
+3. **In branch**: Visit any branch with valid ID and we'll reset it for you.
+
+**A few tips:**
+- Avoid obvious PINs like your birthday or ""1234""
+- Never share your PIN with anyone — we'll never ask for it
+
+If you've forgotten your current PIN, the app can verify your identity and let you set a new one. Anything else I can help with? 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,5,4,"The answer correctly cites the ATM 'PIN services' route and the security tips, but invents an in-app 'Manage PIN' flow, an in-branch PIN reset, and app-based forgotten-PIN verification, none of which appear in the reference articles.",15.8,,0.5,0.2
+RAG + agents,What is my card's PIN?,get_physical_card,get_physical_card,True,0.9203357100486755,False,False,True,2,0.0,"I can't see or tell you your PIN — but you can view it yourself in the app: go to **Cards > Show PIN** [Changing your PIN].
+
+A couple of safety reminders:
+- Never share your PIN with anyone, including bank staff.
+- To change it, use any ATM that supports PIN change and select ""PIN services"" [Changing your PIN].
+
+Is there anything else I can help with?",5,5,5,"The answer accurately directs the customer to Cards > Show PIN, correctly notes the PIN must not be shared with anyone including staff, and adds the supported ATM PIN-change instruction, fully addressing the question.",18.6,6.1,0.5,0.3
+LLM only (no RAG),What is my card's PIN?,get_physical_card,get_physical_card,True,0.9203357100486755,True,False,False,2,0.0,"For security reasons, your PIN is never stored or shared by the bank — not even our staff or I can see it. 🔒
+
+Here's how you can retrieve or reset it:
+
+1. **Mobile app**: Go to *Cards → Manage card → View/Change PIN* (you'll verify with Face ID/fingerprint).
+2. **ATM**: You can change your PIN at any SupportPilot Demo Bank ATM using your current PIN.
+3. **Forgot your PIN?** Request a reset in the app, or visit a branch with valid ID.
+
+💡 Tip: Never share your PIN with anyone — the bank will never ask for it by phone, email, or chat.
+
+Is there anything else I can help you with?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer directly addresses the PIN question and gives plausible retrieval steps, but the specific app navigation path, ATM PIN-change procedure, and branch reset process are not supported by the reference articles (which only cover ordering and activating a physical card), and it omits any mentio",14.7,,0.3,0.2
+RAG + agents,Where is the closest Mastercard ATM?,atm_support,atm_support,True,0.9190985560417175,False,False,True,2,0.0,"I don't have a tool to look up ATM locations, so I can't tell you the closest one — sorry about that!
+
+What I can tell you: you can withdraw cash at **any ATM worldwide that displays the Visa or Mastercard logo** [Which ATMs can I use]. The ATM operator may charge its own fee, which is always shown on screen before you confirm.
+
+If you'd like, I can connect you with a human agent who may be able to help you find nearby ATMs.",5,5,4,"All factual claims (any ATM worldwide showing the Visa/Mastercard logo, operator fees shown on screen before confirming) are directly supported by the reference articles, and the answer addresses the question honestly while offering escalation, though it cannot provide an actual nearby ATM location.",15.5,5.7,0.4,0.2
+LLM only (no RAG),Where is the closest Mastercard ATM?,atm_support,atm_support,True,0.9190985560417175,True,False,False,2,0.0,"Hi there! I don't have access to your location, so I can't pinpoint the closest ATM myself — but here's how to find one in seconds:
+
+1. **Mastercard ATM Locator**: Visit mastercard.us and use their ATM finder, or use the Mastercard app.
+2. **Our mobile app**: Tap ""Find ATM"" in the menu — it shows fee-free ATMs near you.
+3. **Ask me your city or ZIP code**, and I can suggest nearby options.
+
+💡 **Tip**: To avoid fees, look for ATMs within our partner network shown in the app.
+
+Anything else I can help with?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer invents unsupported details (an in-app ""Find ATM"" feature, ""fee-free"" partner-network ATMs, and a mastercard.us locator) and omits the reference's key fact that any Visa/Mastercard-logo ATM worldwide works with the operator's fee shown on screen, though it does stay on topic and offer pra",14.8,,0.4,0.2
+RAG + agents,The rate of exchange isn't right for my cash withdrawal.,wrong_exchange_rate_for_cash_withdrawal,wrong_exchange_rate_for_cash_withdrawal,True,0.914749801158905,False,False,True,2,0.0,"Sorry about the confusion! Here's what's likely going on:
+
+1. **ATM conversion**: If the ATM offered to convert the amount for you, it used its own rate, which is usually worse. Foreign withdrawals always use the card network's exchange rate – so always choose to be charged in the **local currency** [Wrong exchange rate on a cash withdrawal].
+2. **Fees affecting the rate**: If you exceeded your free allowance (200 USD/month), a 2% withdrawal fee (min. 1 USD) is added, which can make the effective rate look different. The ATM owner may also add their own fee [Cash withdrawal fees].
+
+You can check your remaining free allowance under **Account > Plan** [Cash withdrawal fees].
+
+Would you like me to connect you with a human agent to review the specific transaction?",5,5,5,"The answer accurately cites the reference articles (ATM conversion rate vs. card network rate, 200 USD free allowance, 2% fee with 1 USD minimum, ATM owner fee, checking Account > Plan) and directly addresses why the exchange rate appears wrong, with actionable guidance and no invented facts.",13.7,5.8,0.4,0.2
+LLM only (no RAG),The rate of exchange isn't right for my cash withdrawal.,wrong_exchange_rate_for_cash_withdrawal,wrong_exchange_rate_for_cash_withdrawal,True,0.914749801158905,False,False,False,2,0.0,"Sorry about that — let's get it sorted. A few common reasons the rate can look off:
+
+- **Dynamic Currency Conversion (DCC):** If the ATM offered to charge you in your home currency, it usually applies a worse rate. Choosing the local currency is almost always better.
+- **Weekend/holiday rates:** Markets are closed, so providers add a margin.
+- **ATM operator fees:** These can be bundled into the rate shown.
+
+Could you share the **date, amount, location, and currencies** involved? I'll check the rate we applied against the market rate for that day. If there's a discrepancy on our side, we'll correct it — and if it was the ATM operator, I can advise on next steps.",3,4,3,"The DCC/local-currency point is supported, but the answer invents weekend/holiday market-margin and ATM-operator-fee explanations and omits the article's key point that withdrawals beyond the free allowance include our own withdrawal fee (and the card-network exchange rate), so it both adds unsuppor",12.4,,0.3,0.2
+RAG + agents,I do not wish to verify my identity.,why_verify_identity,why_verify_identity,True,0.9177132248878479,False,False,True,2,0.0,"I understand, but identity verification is a required step for all customers. As a regulated financial institution, we must verify every customer's identity to prevent fraud, money laundering and identity theft — and it also protects you by making it much harder for someone else to open an account in your name [Why do I need to verify my identity].
+
+It's quick and easy:
+1. Go to Profile > Verify identity
+2. Take a photo of a valid passport, national ID card or driving licence
+3. Record a short selfie video
+
+Most verifications finish within a few minutes [How to verify my identity].
+
+If you have concerns or questions about the process, I'd be happy to connect you with a human agent.",5,5,4,"All claims (regulatory requirement, fraud/money-laundering rationale, protection benefit, Profile > Verify identity steps, and 'most verifications within a few minutes') are directly supported by the cited articles, and the answer directly addresses the customer's refusal by explaining verification ",12.6,6.0,0.4,0.2
+LLM only (no RAG),I do not wish to verify my identity.,why_verify_identity,why_verify_identity,True,0.9177132248878479,True,False,False,2,0.0,"No problem at all! You're welcome to browse without verifying.
+
+Just keep in mind that without verifying your identity, I can't access your account details or make changes (like checking balances, transactions, or updating personal info). Verification keeps your account secure.
+
+I'm still happy to help with general questions, such as:
+- Information about our accounts, cards, loans, or fees
+- Branch hours and locations
+- How to open a new account
+- General banking questions
+
+If you change your mind later, you can verify anytime through the app or by speaking with a representative. Is there something general I can help you with today?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer contradicts the reference by framing identity verification as optional ('No problem at all!') when the article states the institution must verify every customer, and it invents unsupported specifics (verification 'anytime through the app', inability to access balances, lists of services),",12.7,,0.4,0.2
+RAG + agents,Is there a location near me that i can change my PIN?,change_pin,change_pin,True,0.9290184378623962,False,False,True,2,0.0,"You can change your PIN at any ATM that supports PIN changes — just select ""PIN services"" at the machine [Changing your PIN].
+
+I don't have access to a list of ATM locations near you, so I can't point you to a specific one. If you'd like help finding a nearby ATM, I can connect you with a human agent.
+
+Tip: before heading out, you can check your current PIN in the app under Cards > Show PIN [Changing your PIN]. And remember — never share your PIN with anyone, including our staff.",5,5,5,"The answer accurately states that PIN changes can be made at any ATM supporting PIN change via 'PIN services', correctly notes the app's Cards > Show PIN option and the never-share warning, and appropriately addresses the location question by offering to connect the customer with a human agent to fi",12.6,6.2,0.3,0.1
+LLM only (no RAG),Is there a location near me that i can change my PIN?,change_pin,change_pin,True,0.9290184378623962,True,False,False,2,0.0,"Hi there! I'd be happy to help you change your PIN. 😊
+
+While I can't see your exact location, here's how you can find a spot nearby:
+
+- **Branch/ATM locator**: Use the locator tool in our mobile app or on our website to find the closest branch or ATM that supports PIN changes.
+- **Change it instantly**: You can also change your PIN right from the mobile app under *Cards → Manage PIN* — no branch visit needed!
+- **By phone**: Call the number on the back of your card, and our team can assist.
+
+If you'd like, let me know your city or ZIP code, and I can point you in the right direction. Is there anything else I can help with?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer invents unsupported options (in-app 'Cards → Manage PIN' PIN change, phone assistance, branch/ATM locator tool) and omits the reference's actual method of selecting 'PIN services' at a PIN-change-capable ATM, though it does address the customer's request to find a nearby location.",13.0,,0.6,0.2
+RAG + agents,I've lost track of my phone or someone stole it.,lost_or_stolen_phone,lost_or_stolen_phone,True,0.9324449896812439,False,False,True,2,0.0,"Sorry to hear that — let's secure your account right away:
+
+1. **Log in from another device** (e.g. a computer) at our web app and freeze your cards, **or**
+2. **Contact us via the ""Lost phone"" form** on our website so we can lock your account.
+
+Once you have a new phone, just log in again — you'll need to verify your identity with a selfie before you can use the account.
+
+If you're also worried about your cards, you can freeze them in the app under Cards, or report one as lost or stolen and we'll send a free replacement [Lost or stolen phone; Lost or stolen card].
+
+Would you like me to connect you with a human agent to lock your account now?",5,5,5,"The answer accurately reproduces the reference guidance (log in from another device and freeze cards or use the 'Lost phone' form, selfie verification on the new phone, and card freeze/report with free replacement) and directly addresses the customer's lost/stolen phone situation with actionable ste",12.5,6.2,0.3,0.2
+LLM only (no RAG),I've lost track of my phone or someone stole it.,lost_or_stolen_phone,lost_or_stolen_phone,True,0.9324449896812439,True,False,False,2,0.0,"I'm sorry to hear that — let's secure your accounts right away:
+
+1. **Call our 24/7 hotline immediately** (the number is on our website or the back of your card) to block mobile banking and freeze your cards.
+2. **Contact your mobile carrier** to block the SIM and request a replacement — this prevents SMS codes being intercepted.
+3. **Change your passwords** (banking, email) from another device.
+4. **Report the theft/loss to the police** and note the reference number.
+
+Once you have a new SIM, we'll help you re-secure your access. Would you like me to walk you through blocking your cards in the app on another device?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer's core advice (freezing cards via another device) is supported, but it invents a 24/7 hotline, SIM/carrier blocking, password changes and police reporting not found in the articles, and it omits the 'Lost phone' form option and the required selfie identity verification for regaining acces",12.7,,0.4,0.2
+RAG + agents,"I can not seem to make a successful transfer, can you tell me what I'm doing wrong?",failed_transfer,failed_transfer,True,0.9085016250610352,False,False,True,2,0.0,"Sorry you're having trouble! Here's how to figure out what's going wrong:
+
+1. **Check the reason**: Open the declined transfer in the app — it will show why it was declined. Common reasons are a low balance, incorrect recipient details, exceeding your limits, or a security check needing more info [Why was my transfer declined].
+2. **If we need more info**: You'll see a request in the app chat [Why was my transfer declined].
+3. **If the transfer failed after sending**: The recipient's bank may have rejected it (e.g. wrong details or closed account). The money returns to your balance, usually within 2 working days [My transfer failed].
+
+Double-check the recipient's details and try again. If it still won't go through, I can connect you with a human agent.",4,5,4,"The answer accurately cites the documented decline reasons, the in-app chat request, and the failed-transfer refund within 2 working days, but adds an unsupported offer to connect a human agent and omits the reference guidance to contact support if funds haven't returned after 5 working days.",12.6,6.3,0.4,0.2
+LLM only (no RAG),"I can not seem to make a successful transfer, can you tell me what I'm doing wrong?",failed_transfer,failed_transfer,True,0.9085016250610352,True,False,False,2,0.0,"Sorry to hear you're having trouble! Let's figure it out together. A few common culprits:
+
+1. **Insufficient balance** – check you have enough funds, including any fees.
+2. **Daily limit reached** – standard accounts have a transfer cap (e.g., €2,500/day).
+3. **Incorrect recipient details** – double-check the IBAN/account number and name.
+4. **New payee not verified** – first-time recipients often need confirmation via the app.
+5. **Account restrictions** – make sure your account isn't blocked or under review.
+
+Could you tell me what happens when you try? For example, do you see an error message, or does the transfer just not go through? That'll help me pinpoint the issue quickly. 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer invents unsupported specifics (€2,500 daily transfer cap, new-payee verification, account restrictions) and omits the reference's key facts that the money is returned to the balance within 2 working days and that the customer should contact support if it hasn't returned after 5 working da",12.7,,0.3,0.2
+RAG + agents,"im so mad right now. theres several charges that I think my x boyfriend made on my card. the companys on the website wouldn't refund me my money, they told me to contact my bank. DO something please.",direct_debit_payment_not_recognised,Refund_not_showing_up,False,0.4661062955856323,False,False,False,2,0.0,"I'm really sorry this happened — that sounds stressful, and I understand why you're upset.
+
+Unfortunately, my help-centre articles don't cover unauthorised transactions or disputes, so I can't give you the exact steps here. This definitely needs a human colleague who can look into your account and the charges directly.
+
+I'd recommend connecting with a human agent right away — they can review the transactions and advise on the next steps. Would you like me to transfer you to one now?
+
+In the meantime, please don't share your card number, PIN, or any codes with anyone, including in this chat.",5,4,3,"The answer makes no unsupported factual claims (correctly noting the articles don't cover disputes), acknowledges the customer's frustration and offers escalation to a human agent plus a safety warning, but it provides no concrete guidance such as contacting the issuing bank, freezing the card, or d",19.3,7.4,0.3,0.3
+LLM only (no RAG),"im so mad right now. theres several charges that I think my x boyfriend made on my card. the companys on the website wouldn't refund me my money, they told me to contact my bank. DO something please.",direct_debit_payment_not_recognised,Refund_not_showing_up,False,0.4661062955856323,True,False,False,2,0.0,"I'm really sorry — that's a stressful situation, and you're right to bring it to us. Here's what to do right now:
+
+1. **Lock your card** immediately in the app (Cards → Lock) or request a replacement so no new charges can go through.
+2. **File a dispute** for each charge: app → the transaction → ""Dispute this charge"" → select ""Unauthorized."" You can also call the number on the back of your card.
+3. **Mention possible fraud** — charges made by someone you know without permission can still qualify as unauthorized, and we'll investigate and may issue provisional credit.
+4. If he had access to your PIN or banking details, let us know so we can secure your whole profile.
+
+Would you like me to walk you through starting the first dispute?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",1,4,3,"The answer's specifics (locking the card, in-app dispute flow, provisional credit, PIN/profile security) are not supported by the reference article, which only covers refund timing (5 working days, ARN after 15 days) — a point the answer omits entirely — though it does directly address the customer'",17.7,,0.5,0.2
+RAG + agents,Why did I receive an error message saying that my transfer was not possible?,beneficiary_not_allowed,beneficiary_not_allowed,True,0.9265553951263428,False,False,True,2,0.0,"Sorry for the trouble! A transfer can be declined for a few reasons: your balance is too low, the recipient's details are incorrect, the transfer exceeds your limits, or our security checks need more information [Why was my transfer declined].
+
+Here's what to do:
+1. Open the declined transfer in the app to see the exact reason.
+2. If we need more information, you'll see a request in the app chat.
+3. Double-check the recipient's details, then try again.
+
+If the transfer went through but failed at the recipient's bank, the money should return to your balance within 2 working days [My transfer failed].
+
+If you're still stuck, I can connect you with a human agent.",5,5,4,"All claims (decline reasons, checking the declined transfer in the app, chat request, 2-working-day refund) are directly supported by the reference articles, and the answer addresses the question well, though it omits the instruction to contact support if the money has not returned after 5 working d",14.6,6.1,0.4,0.3
+LLM only (no RAG),Why did I receive an error message saying that my transfer was not possible?,beneficiary_not_allowed,beneficiary_not_allowed,True,0.9265553951263428,False,False,False,2,0.0,"Sorry about that! Transfer errors usually happen for one of these reasons:
+
+- **Insufficient balance** – not enough funds in your account
+- **Limits exceeded** – daily or per-transaction transfer limits
+- **Incorrect details** – wrong IBAN, account number, or recipient name
+- **Security block** – the transfer looked unusual and was flagged for your protection
+- **Recipient issue** – the receiving account may be closed or unable to accept transfers
+- **Technical maintenance** – temporary system downtime
+
+**What to do:** Check your balance and the recipient details, then try again. If it still fails, note the exact error message and contact our support team via chat or phone — we can check the specific reason for your transfer right away.",3,4,4,"The answer correctly cites the reference-supported causes (incorrect details, security block, recipient's bank not accepting transfers) and the advice to double-check details and contact chat, but invents unsupported causes (insufficient balance, daily/per-transaction limits, system maintenance) and",13.8,,0.5,0.2
+RAG + agents,"I thought cash withdrawals were free? Why have I been charged a fee? Also, how much is this fee?",cash_withdrawal_charge,cash_withdrawal_charge,True,0.922902524471283,False,False,True,2,0.0,"Good news – withdrawals *are* free, but only up to a limit. Here's what may have happened:
+
+- **Free allowance used up:** Withdrawals are free up to 200 USD per month. After that, we charge 2% of the amount withdrawn (minimum 1 USD). You can check your remaining allowance under Account > Plan. [Cash withdrawal fees]
+- **ATM owner's fee:** Some ATM operators add their own separate fee, which is shown on the ATM screen before you confirm. [Cash withdrawal fees]
+- **Foreign currency fee:** If you withdrew abroad, a foreign-currency fee may also apply. [Unexpected extra charge on my statement]
+
+To see exactly what the charge was, tap it in the app. If it still looks wrong, contact us in chat with the date and amount and we'll take a closer look. [Unexpected extra charge on my statement]",5,5,5,"All claims (200 USD free allowance, 2% fee with 1 USD minimum, ATM owner fee, foreign-currency fee, checking allowance under Account > Plan, tapping the charge in the app, contacting chat with date and amount) are directly supported by the reference articles and the answer fully addresses both why a",13.4,5.8,0.4,0.2
+LLM only (no RAG),"I thought cash withdrawals were free? Why have I been charged a fee? Also, how much is this fee?",cash_withdrawal_charge,cash_withdrawal_charge,True,0.922902524471283,True,False,False,2,0.0,"Sorry for the confusion! Whether withdrawals are free depends on a few things:
+
+**Common reasons for a fee:**
+- Using an **out-of-network ATM** (partner ATMs are usually free)
+- Withdrawing abroad or in a **foreign currency**
+- Exceeding your account's **monthly free withdrawal limit**
+- Certain account types that don't include free withdrawals
+
+**How much is the fee?**
+Fees vary depending on the cause — typically between €2–€5 for out-of-network ATMs, or around 1–3% for foreign currency withdrawals. You can see the exact amount in your transaction details in the app, along with the fee type listed.
+
+If you believe the fee was charged in error, let me know the date and amount, and I'll help you look into it!
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,2,"The answer invents unsupported fee details (€2–€5 out-of-network, 1–3% foreign currency, partner ATMs, account types) and omits the actual reference terms (free up to 200 USD/month, then 2% with 1 USD minimum, ATM-owner fee shown on screen, allowance under Account > Plan), so while it addresses the ",12.6,,0.4,0.3
+RAG + agents,Why would my top up be cancelled?,top_up_reverted,top_up_reverted,True,0.9134014844894409,False,False,True,2,0.0,"A top-up is typically cancelled (reverted) for two reasons [My top-up was reverted]:
+
+1. **Your card issuer cancelled the authorisation** – this happens on their side.
+2. **Our security checks rejected the payment.**
+
+When this occurs, the money is released back to your card, usually within 5 working days, depending on your card issuer.
+
+**What you can do:**
+- Try topping up with a different card, or
+- Use a bank transfer instead.
+
+If your top-up didn't go through at all (rather than being reverted), it may have failed due to a declined card, unsupported card type, incorrect details, or exceeding your limits [My top-up failed].
+
+Is there anything else I can help you with?",5,5,5,"The answer accurately reproduces the two documented reasons for a reverted top-up, the 5-working-day refund timeline, the suggested remedies (different card or bank transfer), and adds the relevant failure causes, all directly supported by the reference articles.",15.3,5.6,0.5,0.7
+LLM only (no RAG),Why would my top up be cancelled?,top_up_reverted,top_up_reverted,True,0.9134014844894409,False,False,False,2,0.0,"Hi! A top-up can be cancelled for a few common reasons:
+
+- **Insufficient funds** on the card or account you're topping up from
+- **Card issues** – expired, blocked, or incorrect card details
+- **Limits reached** – daily or per-transaction top-up limits
+- **Security checks** – our system or your card issuer flagged the payment as unusual
+- **Technical hiccups** – app timeout or connection drop during processing
+
+**What to do:** Double-check your card details and balance, make sure you're within your limits, and try again. If it keeps failing, your card issuer may be declining it – a quick call to them can confirm.
+
+Need help checking your limits or trying another top-up method? Just let me know! 😊",3,5,3,"The answer directly addresses the question and correctly cites card issuer declines and security checks, but adds unsupported causes (insufficient funds, limits, technical hiccups) and omits the reference's key details about the 5-working-day refund and trying bank transfer.",14.4,,0.5,0.2
+RAG + agents,What type of deposits do you accept into my account?,top_up_by_cash_or_cheque,verify_my_identity,False,0.21357771754264832,True,False,False,2,0.0,"I don't have an article that lists the types of deposits accepted into your account, so I can't confirm that for you.
+
+What I can tell you: for **large deposits**, we're legally required to ask about the source of funds, and you may be asked to upload a document such as a payslip, bank statement, sale contract or inheritance letter in the app. Documents are reviewed within 2 working days [Verifying the source of funds].
+
+Would you like me to connect you with a human agent who can give you the full details on accepted deposit types?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",5,4,3,"The answer makes no unsupported claims, accurately cites the source-of-funds article (documents, 2 working days), honestly states the deposit-type list isn't available, and offers escalation, but it still leaves the customer without the actual types of deposits accepted.",13.1,5.8,0.5,0.4
+LLM only (no RAG),What type of deposits do you accept into my account?,top_up_by_cash_or_cheque,verify_my_identity,False,0.21357771754264832,True,False,False,2,0.0,"Great question! At SupportPilot Demo Bank, you can fund your account in several ways:
+
+- **Direct deposits** – payroll, pensions, or government benefits
+- **Electronic transfers** – ACH transfers from other banks, plus incoming domestic and international wires
+- **Mobile check deposits** – snap a photo of a check in our app
+- **Cash deposits** – at branch locations or participating ATMs
+- **Internal transfers** – move money between your SupportPilot accounts
+
+Most electronic deposits are available same or next business day. Mobile check deposits are typically available within 1–2 business days, depending on the amount.
+
+Is there a specific deposit method you'd like more details on?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",1,5,4,"The answer directly addresses the deposit question, but every factual claim (ACH/wire transfers, mobile check deposits, cash deposits, internal transfers, and the 1–2 business day availability) is unsupported — the only reference article covers identity verification, not deposit methods or timelines",12.3,,0.5,0.4
+RAG + agents,Can I receive my salary in a currency other than what it is deposited in?,receiving_money,receiving_money,True,0.9125517010688782,False,False,True,2,0.0,"Yes — here's how it works:
+
+1. **Receiving:** You can receive international transfers in many currencies (domestic transfers are in USD). Share your details from Account > Details with your employer. [Receiving money into my account]
+2. **Holding:** You can hold 25+ currencies, including USD, EUR, GBP, CAD, AUD, JPY, CHF and INR. [Which currencies can I hold]
+3. **Converting:** If your salary arrives in one currency and you'd like it in another, go to Exchange, pick the currencies and amount, review the rate and tap ""Exchange"" — it's instant. [Exchanging currencies in the app]
+
+Note: we don't support cryptocurrencies. Is there anything else I can help with, or would you like me to connect you with a human agent?",5,5,5,"All claims (international transfers in many currencies, domestic in USD, holding 25+ listed fiat currencies, instant Exchange flow, no crypto support) are directly supported by the reference articles, and the answer fully addresses the customer's question about receiving salary in a different curren",14.3,6.2,0.5,0.2
+LLM only (no RAG),Can I receive my salary in a currency other than what it is deposited in?,receiving_money,receiving_money,True,0.9125517010688782,True,False,False,2,0.0,"Hi! Great question — here's how it works:
+
+Your salary is deposited in the currency your employer sends it in, so we can't change that on our end. You have a couple of options:
+
+1. **Ask your employer** to pay your salary in the currency you prefer (if their payroll supports it).
+2. **Open a multi-currency account** with us — this lets you receive and hold funds in several currencies without automatic conversion.
+
+Keep in mind: if money arrives in a currency different from your account's, it will be converted automatically at our current exchange rate, and a conversion fee may apply.
+
+Would you like me to walk you through opening a multi-currency account? 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer addresses the question but introduces unsupported details (multi-currency accounts, automatic conversion at a current exchange rate, possible conversion fees) not found in the references, while omitting the key supported facts that domestic transfers can be received in USD and internation",13.5,,0.4,0.2
+RAG + agents,I'm in Spain and my stuff has been stolen. My card was with it and I need a new one shipped and the old one frozen.,lost_or_stolen_card,lost_or_stolen_card,True,0.8905866146087646,False,False,True,2,0.0,"I'm sorry to hear that — let's get this sorted quickly:
+
+1. **Freeze the card**: In the app, go to **Cards** and freeze it straight away. [Lost or stolen card]
+2. **Cancel and get a replacement**: Since it's stolen, go to **Cards > Report card > Lost or stolen**. The card is cancelled and a free replacement is sent automatically. [Lost or stolen card]
+3. **Check transactions**: Report anything you don't recognise. [Lost or stolen card]
+4. **Delivery address**: Confirm your address is correct in **Profile** before the replacement ships. [Ordering a physical card]
+
+The articles don't cover delivery options to Spain specifically — if you'd like details on that, I can connect you with a human agent.",5,5,4,"All steps (freeze in app, Report card > Lost or stolen for a free replacement, report unrecognised transactions, verify address in Profile) are directly supported by the articles and address the customer's request, though the answer omits the available standard/express delivery choices and slightly ",12.7,6.0,0.4,0.2
+LLM only (no RAG),I'm in Spain and my stuff has been stolen. My card was with it and I need a new one shipped and the old one frozen.,lost_or_stolen_card,lost_or_stolen_card,True,0.8905866146087646,False,False,False,2,0.0,"I'm sorry this happened — let's secure things right away.
+
+1. **Freeze your card now:** In the app, go to **Cards → select your card → Freeze**. This blocks all transactions instantly. You can also call our 24/7 line (number in the app or on our website) if you prefer.
+
+2. **Report the theft to the police** (Policía Nacional or Guardia Civil) and keep the *denuncia* — you'll need it for any fraud claims or insurance.
+
+3. **Order a replacement:** In the app, tap **Cards → Replace card** and choose delivery to your address in Spain. It typically arrives in 3–5 business days.
+
+Finally, review your recent transactions and let me know if anything looks unfamiliar — I can help you dispute charges right away.",3,5,4,"The answer correctly covers freezing the card, reporting the theft, obtaining a free replacement and checking transactions, but it deviates from the documented path (Cards > Report card > Lost or stolen, which cancels the card) by inventing a 'Replace card' option, an unsupported 3–5 business day de",11.9,,0.4,0.2
+RAG + agents,is apple pay eligible for top up,apple_pay_or_google_pay,apple_pay_or_google_pay,True,0.920977771282196,False,False,True,2,0.0,"The help-centre articles don't mention Apple Pay as a top-up method, so I can't confirm whether it's eligible. What the articles do confirm:
+
+- Top-ups are supported with **Visa or Mastercard debit and credit cards** issued in supported countries (American Express is not supported) [Supported cards and currencies for top-up]
+- Top-ups can be made in **USD, EUR and GBP** [Supported cards and currencies for top-up]
+- Apple Pay/Google Pay are supported for **adding your card to a digital wallet** for payments, not for topping up [Using Apple Pay and Google Pay]
+
+If you'd like a definitive answer on Apple Pay top-ups, I can connect you with a human agent — just let me know!",5,5,4,"All claims are accurately grounded in the articles (Apple Pay/Google Pay is for adding cards to a wallet, top-ups are by Visa/Mastercard in USD/EUR/GBP, Amex unsupported), the answer directly addresses the question and honestly flags the gap, offering escalation, though it cannot give a definitive y",17.5,5.6,0.4,0.2
+LLM only (no RAG),is apple pay eligible for top up,apple_pay_or_google_pay,apple_pay_or_google_pay,True,0.920977771282196,True,False,False,2,0.0,"Yes, Apple Pay is eligible for top-ups at SupportPilot Demo Bank! 🎉
+
+You can add money to your account using Apple Pay in just a few taps:
+
+1. Open the SupportPilot app and go to **Top Up**
+2. Select **Apple Pay** as your payment method
+3. Confirm with Face ID or Touch ID
+
+**Good to know:**
+- Top-ups via Apple Pay are usually instant
+- Daily top-up limits may apply (check them under *Settings → Limits*)
+- Make sure your Apple Pay card is verified
+
+If you run into any issues or the option appears greyed out, let me know — I can help you troubleshoot or suggest alternative top-up methods like bank transfer or debit card. 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,5,4,"The answer directly addresses the top-up question and provides clear steps, but the reference only covers adding cards to Apple Wallet — the claims that Apple Pay is a top-up method, that top-ups are instant, and that daily limits exist under Settings are unsupported inventions.",14.6,,0.4,0.3
+RAG + agents,I got a fee for an ATM withdrawal.,cash_withdrawal_charge,cash_withdrawal_charge,True,0.9309828281402588,False,False,True,2,0.0,"That's expected in some cases — here's how withdrawal fees work:
+
+- **Our fee:** Withdrawals are free up to 200 USD per month. After that, we charge 2% of the amount withdrawn (minimum 1 USD). You can check your remaining free allowance under **Account > Plan**. [Cash withdrawal fees]
+- **ATM operator fee:** The ATM owner may add its own separate fee, which is always shown on the ATM screen before you confirm. [Cash withdrawal fees, Which ATMs can I use]
+
+If the fee you saw doesn't match these rules, let me know the details and I can connect you with a human agent to look into it.",5,5,5,"The answer accurately reproduces both the bank's 200 USD free allowance with 2%/1 USD minimum fee and the ATM operator's own fee shown on screen, cites where to check remaining allowance, and offers escalation if the charge doesn't match, fully addressing the customer's fee question.",12.7,5.5,0.5,0.3
+LLM only (no RAG),I got a fee for an ATM withdrawal.,cash_withdrawal_charge,cash_withdrawal_charge,True,0.9309828281402588,True,False,False,2,0.0,"Hi there! Sorry about the surprise fee. ATM charges usually happen when using an out-of-network machine or an ATM abroad. Here's what you can do:
+
+1. **Check the details** – Open the transaction in your app and tap it to see the fee type and amount.
+2. **Possible refund** – If it's your first out-of-network fee, we may be able to waive it. Just reply with the date and amount, and I'll check for you.
+3. **Avoid future fees** – Use fee-free ATMs in our network (you can find them via the app's ATM locator).
+
+Would you like me to look into that specific charge? Just share the date and amount. 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents unsupported policies (out-of-network/foreign ATM fees, first-fee waiver, in-network fee-free ATMs and an ATM locator) and omits the actual reference facts — the 200 USD monthly free allowance, the 2% charge with a 1 USD minimum, the ATM owner's separate on-screen fee, and checking",12.5,,0.4,0.3
+RAG + agents,What places will accept my card for payment?,card_acceptance,card_acceptance,True,0.9056038856506348,False,False,True,2,0.0,"Your card is accepted anywhere Visa or Mastercard is accepted — online and in shops, in over 200 countries. Which network applies depends on your card type; you can check it on the card itself or in the app [Where my card is accepted, Visa or Mastercard].
+
+One thing to note: some merchants, such as car-rental companies and petrol stations, may not accept prepaid-style or virtual cards for deposits [Where my card is accepted].
+
+Is there anything else I can help you with?",5,5,5,"The answer accurately restates the acceptance criteria (Visa/Mastercard, online and in shops, 200+ countries), notes the card-type/network caveat with the correct way to check it, and includes the merchant exception for prepaid-style/virtual cards, with no unsupported claims.",12.8,5.6,0.3,0.2
+LLM only (no RAG),What places will accept my card for payment?,card_acceptance,card_acceptance,True,0.9056038856506348,False,False,False,2,0.0,"Great question! Your SupportPilot Demo Bank card is accepted anywhere that displays its payment network logo (e.g., Visa or Mastercard), including:
+
+- **In-store**: shops, restaurants, supermarkets, and gas stations
+- **Online**: e-commerce sites and in-app purchases
+- **Contactless**: tap-to-pay terminals and digital wallets (Apple Pay, Google Pay)
+- **ATMs**: for cash withdrawals worldwide
+
+**Tip**: Look for the network logo on the front or back of your card — merchants displaying that logo will accept it.
+
+If you're traveling abroad, your card should work at international merchants too, though foreign transaction fees may apply. Want me to check the specific fees or details for your card type?",3,5,4,"The core claim (accepted wherever Visa/Mastercard logos appear, in-store and online, internationally) matches the reference, but the answer adds unsupported details (contactless, Apple Pay/Google Pay, ATM withdrawals, foreign transaction fees, invented 'SupportPilot Demo Bank' branding) and omits th",12.1,,0.4,0.2
+RAG + agents,Is it possible to receive a Visa and a MasterCard?,visa_or_mastercard,visa_or_mastercard,True,0.9265894293785095,False,False,True,2,0.0,"Great question! Here's what our help-centre says:
+
+- We issue **both Visa and Mastercard** debit cards, but which one you receive **depends on your country of residence** [Visa or Mastercard].
+- You **cannot choose the network** when ordering — you can see which one your card uses on the card itself and in the app [Visa or Mastercard].
+
+Unfortunately, the articles don't cover whether it's possible to hold **both** a Visa and a Mastercard at the same time, so I can't confirm that for you. Would you like me to connect you with a human agent who can check this?",5,5,5,"The answer accurately reflects the reference articles (both Visa and Mastercard are issued depending on country of residence, network cannot be chosen, network visible on card and in app), directly addresses the customer's question, and honestly notes the articles don't specify whether both can be h",12.9,5.9,0.4,0.2
+LLM only (no RAG),Is it possible to receive a Visa and a MasterCard?,visa_or_mastercard,visa_or_mastercard,True,0.9265894293785095,True,False,False,2,0.0,"Yes, absolutely! 😊 At SupportPilot Demo Bank you can hold both a Visa and a MasterCard at the same time — there's no restriction on having cards from different payment networks.
+
+You can order the second card easily:
+- via the mobile app or online banking (section ""Cards"" → ""Order a card""),
+- or at any of our branches.
+
+Keep in mind that standard card service fees may apply for each card, depending on your plan — some tariffs include a free additional card.
+
+Would you like help with anything else, such as checking the fees for your specific plan?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",1,4,2,"The answer invents the claim that customers can hold both a Visa and a MasterCard simultaneously, along with unsupported ordering channels (app/online banking, branches), fee/tariff details, and free additional card policies, while omitting the key reference facts that the network depends on country",12.4,,0.3,0.2
+RAG + agents,"I am attempting to make a purchase online, but my card is not working. I know there are funds available, is this an issue on the banks end?",reverted_card_payment?,reverted_card_payment?,True,0.7273768782615662,False,False,True,2,0.0,"It may not be a bank issue — often it's a card setting. Please check these quick steps:
+
+1. In the app, confirm your card is active, not frozen, and not expired [My card is not working].
+2. Go to **Cards > Security** and make sure **online payments** are enabled — this setting can be switched off [My card is not working, My virtual card is not working].
+3. If it's a virtual card, double-check the expiry date and CVV you entered, and note some merchants don't accept virtual cards for certain purchases [My virtual card is not working].
+
+If everything looks correct and it still fails, try creating a new virtual card or contact us and we can connect you with a human agent.",5,5,4,"All claims (card active/not frozen/not expired, online payments toggle in Cards > Security, virtual card expiry/CVV and merchant restrictions, creating a new virtual card) are directly supported by the reference articles and the answer directly addresses whether this is a bank-side issue, but it omi",16.2,7.0,0.4,0.2
+LLM only (no RAG),"I am attempting to make a purchase online, but my card is not working. I know there are funds available, is this an issue on the banks end?",reverted_card_payment?,reverted_card_payment?,True,0.7273768782615662,True,False,False,2,0.0,"Sorry for the trouble! It could be on our end, but let's check a few things first:
+
+1. **Card details** – Double-check the card number, expiry date, CVV, and that the billing address matches what we have on file.
+2. **Online payments enabled** – Some cards need online/e-commerce purchases activated.
+3. **Spending limits** – Check if you've hit your daily online purchase limit.
+4. **Card status** – The card may be temporarily blocked (e.g., flagged for unusual activity).
+
+If everything looks correct on your side, I can check for blocks or restrictions on our end. Could you confirm the last 4 digits of your card and whether you received an error message at checkout?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer offers plausible troubleshooting steps (online/e-commerce activation, daily purchase limits, card blocks) that are not supported by the reference article, which only covers reverted payments, and it omits the relevant scenario of a reverted payment where the reserved money returns to the ",15.0,,0.5,0.3
+RAG + agents,I have been charged a fee for paying with card,card_payment_fee_charged,card_payment_fee_charged,True,0.9099907875061035,False,False,True,2,0.0,"Sorry for the confusion! Here's why a card payment fee might appear [Fee charged on a card payment]:
+
+- **Foreign currency payments** are free up to 1,000 USD per month; above that, a 0.5% fair-usage fee applies.
+- **Merchant surcharges** — some merchants add their own fee, which we can't control.
+
+To check what happened, tap the transaction in the app to see a breakdown of any fee we charged. If it still doesn't look right, let me know and I can connect you with a human agent.",5,5,4,"All claims (1,000 USD monthly free threshold, 0.5% fair-usage fee, merchant surcharges, tapping the transaction for a breakdown) are directly supported by the reference article and answer the fee question, though it omits that payments in your own account currency are always free.",12.6,5.8,0.3,0.2
+LLM only (no RAG),I have been charged a fee for paying with card,card_payment_fee_charged,card_payment_fee_charged,True,0.9099907875061035,True,False,False,2,0.0,"Sorry about the confusion! Let's figure out what happened. 💳
+
+Card payment fees usually come from one of these:
+
+1. **Foreign transaction fee** – if you paid in another currency or abroad (typically 1–3%).
+2. **Currency conversion** – the merchant charged in a different currency.
+3. **Merchant surcharge** – some shops add a small fee for card payments.
+
+Could you tell me the **date, amount, and merchant name** of the charge? That will help identify the fee type.
+
+If the fee looks incorrect or wasn't disclosed, you can dispute it directly in the app: **Transactions → select the payment → Report an issue**. I'm happy to guide you through it once you share the details! 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer invents a '1–3% foreign transaction fee' figure and omits the actual policy (card payments free in account currency, free up to 1,000 USD/month in other currencies, 0.5% fair-usage fee above that) plus the tap-to-see-breakdown step, though it correctly notes merchant surcharges and asks f",12.3,,0.3,0.2
+RAG + agents,Can I verify the source of my funds?,verify_source_of_funds,verify_source_of_funds,True,0.9209294319152832,False,False,True,2,0.0,"Yes, absolutely. If we've requested it for a large deposit, you can verify your source of funds by uploading a supporting document in the app, such as:
+
+- A payslip
+- A bank statement
+- A sale contract
+- An inheritance letter
+
+Once uploaded, we'll review your document within 2 working days. [Verifying the source of funds]
+
+Is there anything else I can help you with?",5,5,5,"The answer accurately restates the source-of-funds verification process, the accepted document types, and the 2-working-day review timeline exactly as given in the reference article, directly addressing the customer's question.",12.8,5.8,0.3,0.2
+LLM only (no RAG),Can I verify the source of my funds?,verify_source_of_funds,verify_source_of_funds,True,0.9209294319152832,False,False,False,2,0.0,"Yes! It depends on what you need:
+
+**1. Tracing your own funds:** You can view your full transaction history in the app or online banking under *Transactions → Statements*, and download statements to see where deposits came from.
+
+**2. Providing proof to us:** For larger deposits or transfers, we may ask you to verify the source of funds to comply with anti-money-laundering regulations. Typical documents include:
+- Payslips or employment contracts
+- Property sale or business sale agreements
+- Inheritance or gift documentation
+- Tax returns
+
+You can upload documents securely through the app or bring them to any branch.
+
+If you have a specific transaction in mind, let me know the details and I'll guide you through the next steps!",3,4,3,"The core guidance (uploading a payslip, bank statement, sale contract or inheritance letter in the app when requested for large deposits) matches the article, but the answer adds unsupported details (a 'Transactions → Statements' path, branch uploads, tax returns, gift/employment documents, AML fram",12.3,,0.4,0.2
+RAG + agents,Where is the virtual card located?,getting_virtual_card,getting_virtual_card,True,0.9409000873565674,False,False,True,2,0.0,"You can find and create your virtual card in the app under **Cards > Add card > Virtual card** — it's ready to use immediately for online payments and can be added to Apple Pay or Google Pay [Getting a virtual card].
+
+As for where it's accepted: your card works anywhere Visa or Mastercard is accepted, online and in shops, in over 200 countries. Note that some merchants (e.g. car-rental companies, petrol stations) may not accept virtual cards for deposits [Where my card is accepted].
+
+Anything else I can help with?",5,5,4,"All claims (navigation path Cards > Add card > Virtual card, immediate availability, Apple/Google Pay, Visa/Mastercard acceptance in 200+ countries, deposit restrictions for car rentals/petrol stations) are directly supported by the reference articles and the answer addresses both possible meanings ",15.0,6.3,0.3,0.2
+LLM only (no RAG),Where is the virtual card located?,getting_virtual_card,getting_virtual_card,True,0.9409000873565674,False,False,False,2,0.0,"Hi! 👋 You can find your virtual card in the SupportPilot app:
+
+1. **Log in** to the mobile app or online banking
+2. Go to the **""Cards""** section
+3. Your virtual card appears there alongside your physical cards — look for the **""Virtual""** label
+
+Tap on it to view the card number, expiry date, and CVV, or to freeze/unfreeze it.
+
+💡 **Tip:** If you've just ordered a virtual card, it may take a few minutes to appear. If it's still not showing after that, try refreshing the app or let me know — I'll help you check further!",3,4,3,"The answer correctly points to the Cards section, but adds unsupported details (a 'Virtual' label, CVV viewing, freeze/unfreeze, a 'few minutes' wait that contradicts the reference's 'ready immediately', and an invented 'SupportPilot' brand) while omitting the actual creation path (Cards > Add card ",15.0,,0.3,0.2
+RAG + agents,"I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.6501309275627136,False,False,True,2,0.0,"Sorry about that — let's get it sorted. First, tap the transaction to check the merchant details, location and date, as names on statements often differ from shop names [I don't recognise a card payment].
+
+If it's a card payment you still don't recognise:
+1. Freeze your card immediately from the Cards screen.
+2. Report the payment in the app with ""I don't recognise this"" — we'll investigate and send you a new card [I don't recognise a card payment].
+
+If it's a direct debit, you can cancel it in the app and claim a refund of unauthorised payments under the direct debit guarantee [I don't recognise a direct debit].
+
+Want me to connect you with a human agent to help?",5,5,4,"All steps and claims (checking merchant details, freezing the card, reporting 'I don't recognise this', cancelling a direct debit and the direct debit guarantee refund) are directly supported by the cited articles, and the answer correctly addresses both card and direct debit scenarios, though it om",12.8,5.8,0.4,0.2
+LLM only (no RAG),"I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.6501309275627136,True,False,False,2,0.0,"I'm sorry to see that — let's get this sorted quickly:
+
+1. **Freeze your card** in the app (Cards → Freeze) to stop any further charges.
+2. **Report the payment**: tap the transaction in your history and select ""I don't recognise this payment."" This opens a dispute.
+3. **Secure your account**: change your password and PIN, and check for any new payees or devices you don't recognise.
+4. Our **fraud team** will review the dispute and contact you — you're protected under our fraud guarantee, so you won't lose out on unauthorised payments.
+
+If you'd rather talk to someone right away, call our 24/7 fraud line at 0800-DEMO-BANK. Would you like me to walk you through the dispute steps in the app?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents a fraud-team process, a 'fraud guarantee', and a fake 0800-DEMO-BANK phone number, and omits the reference's actual guidance (checking Account > Direct debits for the company name/mandate date, cancelling the direct debit in the app, contacting us, and claiming under the direct de",12.3,,0.3,0.2
+RAG + agents,What places will accept my card?,card_acceptance,card_acceptance,True,0.9231857061386108,False,False,True,2,0.0,"Your card is accepted anywhere Visa or Mastercard (depending on your card type) is accepted — online and in shops, in over 200 countries [Where my card is accepted].
+
+A couple of things to keep in mind:
+- Some merchants, like car-rental companies and petrol stations, may not accept prepaid-style or virtual cards for deposits [Where my card is accepted].
+- You can use your card while travelling almost anywhere in the world, except in sanctioned countries [Supported countries].
+
+Anything else I can help with?",5,5,5,"The answer accurately restates the acceptance criteria (Visa/Mastercard, 200+ countries, online and in shops), the merchant exceptions for prepaid/virtual cards, and the sanctioned-country caveat, with citations, fully addressing where the card will be accepted.",15.2,5.6,0.3,0.2
+LLM only (no RAG),What places will accept my card?,card_acceptance,card_acceptance,True,0.9231857061386108,True,False,False,2,0.0,"Great question! Your SupportPilot Demo Bank card is accepted anywhere you see the network logo on your card (Visa/Mastercard) — that includes:
+
+- **In-store**: shops, restaurants, supermarkets, and gas stations
+- **Online**: most e-commerce sites and subscription services
+- **Abroad**: anywhere the network logo is displayed, worldwide
+- **ATMs**: for cash withdrawals (fees may apply outside our partner network)
+
+Most terminals also support contactless payments — just tap your card or add it to a digital wallet like Apple Pay or Google Pay.
+
+💡 **Tip:** If you're traveling, let us know in the app so we can flag your trip and avoid any blocks on foreign transactions.
+
+Is there anything else I can help you with?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The core claim (accepted wherever Visa/Mastercard is accepted, in-store and online, worldwide) matches the reference, but the answer adds unsupported details (ATM withdrawals with partner-network fees, contactless, Apple Pay/Google Pay, in-app travel flagging) and even lists gas stations as accepted",14.6,,0.3,0.2
+RAG + agents,In exchange for top ups will you take fees?,top_up_by_card_charge,top_up_by_card_charge,True,0.9115024209022522,False,False,True,2,0.0,"Great question! It depends on how you top up:
+
+**By bank transfer:** Always free from our side. Your other bank may charge you for sending the transfer. [Fees for top-up by bank transfer]
+
+**By card:** 
+- Free if your card was issued in a supported country
+- 0.7% fee if your card was issued elsewhere, or if it's a business/commercial card
+- The fee is always shown before you confirm the top-up [Fees for top-up by card]
+
+Is there anything else you'd like to know about topping up?",5,5,5,"The answer accurately reproduces both reference articles' fee details (free bank transfer with possible third-party bank charges; free card top-ups in supported countries, 0.7% otherwise including business/commercial cards, fee disclosed before confirmation) and directly answers the customer's quest",12.7,5.6,0.3,0.2
+LLM only (no RAG),In exchange for top ups will you take fees?,top_up_by_card_charge,top_up_by_card_charge,True,0.9115024209022522,True,False,False,2,0.0,"Great question! At SupportPilot Demo Bank, we don't charge any fees for standard top-ups to your account — whether via bank transfer or debit card.
+
+A couple of things to keep in mind:
+- **Third-party fees**: Your card issuer or external bank may apply their own charges, which are outside our control.
+- **Special cases**: Certain premium or instant top-up options (if used) could carry a small fee, always shown clearly before you confirm.
+
+You can view our full fee schedule anytime in the app under **Settings → Fees & Charges**. If you'd like, I can point you to the exact page or connect you with a human colleague for details. 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,2,"The answer is on-topic but materially misstates the fee policy by claiming no fees for standard top-ups while omitting the 0.7% fee for cards issued outside supported countries and business/commercial cards, replacing it with vague 'premium or instant' language and an invented in-app fee schedule pa",12.3,,0.4,0.3
+RAG + agents,Where do I change my PIN?,change_pin,change_pin,True,0.9178650975227356,False,False,True,2,0.0,"You can change your PIN at any ATM that supports PIN changes — just select **""PIN services""** at the machine. [Changing your PIN]
+
+A couple of tips:
+- Choose a PIN that's hard to guess.
+- Never share your PIN with anyone, including our staff. [Changing your PIN]
+
+Is there anything else I can help you with?",5,5,5,"The answer accurately states the supported method (any ATM that supports PIN change, select ""PIN services"") and the security tips, all directly sourced from the reference article, and fully addresses where to change the PIN.",15.2,5.6,0.3,0.2
+LLM only (no RAG),Where do I change my PIN?,change_pin,change_pin,True,0.9178650975227356,True,False,False,2,0.0,"You can change your card PIN in a few easy ways:
+
+- **Mobile app:** Log in → *Cards* → select your card → *Change PIN*
+- **ATM:** Insert your card, enter your current PIN, then choose *PIN Services* → *Change PIN*
+- **In branch:** Visit any branch with valid ID
+- **By phone:** Contact our customer service team
+
+💡 If you've **forgotten** your PIN, you'll need to request a reset through the app or by calling support — this can't be done at an ATM.
+
+For security, never share your PIN with anyone, including bank staff. Is there anything else I can help you with?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,5,4,"The ATM 'PIN Services' route and the security advice are supported, but the answer invents an in-app 'Change PIN' option, in-branch and phone PIN changes, and a forgotten-PIN reset process, while omitting the app's 'Show PIN' feature.",15.9,,0.3,0.2
+RAG + agents,I was charged on my account that shouldn't be there.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.47841450572013855,False,False,True,2,0.0,"Sorry about that — let's figure out what kind of charge it is:
+
+**If it's a direct debit you don't recognise:**
+1. Go to **Account > Direct debits** to check the company name and when the mandate was set up (companies sometimes use a different name on statements).
+2. If you didn't authorise it, cancel the direct debit in the app and contact us — under the direct debit guarantee you can claim a refund of unauthorised payments. [I don't recognise a direct debit]
+
+**If it's a card payment that looks duplicated:**
+- A pending authorisation plus the final charge can look like a duplicate; the pending one usually disappears within 7 days.
+- If both are completed, contact the merchant first; if they can't help, open a dispute in the app on the duplicate transaction. [I was charged twice]
+
+If neither of these matches, let me know and I can connect you with a human agent.",5,5,4,"All claims (direct debit check/cancel/refund under guarantee, pending authorisation disappearing within 7 days, contacting merchant then disputing in-app) are directly supported by the cited articles and the answer appropriately triages the vague complaint, though it omits the reverted-payment scena",13.7,6.4,0.4,0.2
+LLM only (no RAG),I was charged on my account that shouldn't be there.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.47841450572013855,True,False,False,2,0.0,"I'm sorry to hear that — let's get this sorted quickly. Here's what to do:
+
+1. **Check the details** – Sometimes charges appear under a different merchant name (e.g., a parent company or a pending authorization).
+2. **Don't recognize it?** Freeze your card instantly in the app (*Cards → Freeze*) to prevent further charges.
+3. **File a dispute** – Go to the transaction in your app, tap **""Dispute this charge""**, and follow the steps. You can also call our 24/7 fraud line on the back of your card.
+4. **We'll investigate** – Most disputes are resolved within 10 business days, and you won't be liable for confirmed fraud.
+
+Would you like me to walk you through the dispute steps in the app?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents unsupported details (card freezing, 'Dispute this charge' flow, 24/7 fraud line, 10-business-day resolution) and omits the reference's actual guidance to check Account > Direct debits for the company name and mandate date, cancel the direct debit in the app, contact us, and claim ",13.4,,0.3,0.2
+RAG + agents,I lost my wallet today with all my credit cards. Will you please block the card and send a replacement?,lost_or_stolen_card,lost_or_stolen_card,True,0.8952804803848267,False,False,True,2,0.0,"I'm sorry to hear about your wallet! I can't block the card directly, but you can do it yourself in seconds in the app:
+
+1. **Freeze your card** right away under **Cards**.
+2. Since it's definitely lost, go to **Cards > Report card > Lost or stolen**. This cancels the card and a free replacement is sent automatically.
+3. **Review your recent transactions** and report any you don't recognise.
+
+If you have other cards with us, please repeat these steps for each one. If you'd prefer, I can connect you with a human agent to help. [Lost or stolen card]",5,5,5,"All steps (freeze in app, Cards > Report card > Lost or stolen, free replacement, review transactions) are directly supported by the reference articles and fully address the customer's request to block the card and get a replacement.",13.4,6.1,0.4,0.2
+LLM only (no RAG),I lost my wallet today with all my credit cards. Will you please block the card and send a replacement?,lost_or_stolen_card,lost_or_stolen_card,True,0.8952804803848267,False,False,False,2,0.0,"I'm sorry to hear that — let's act fast:
+
+1. **Block your cards immediately** via the SupportPilot app: *Cards → select card → Freeze/Block*. This is instant and reversible if you find the wallet.
+2. **Or call our 24/7 hotline** (in the app under *Contact*) to block all cards at once and report them lost.
+3. **Replacement:** Once blocked as lost, I or an agent can order free replacements — typically delivered within 5–7 business days.
+4. **Check transactions:** Review recent activity in the app and report anything unfamiliar right away.
+
+I can't block cards directly from this chat, but the app takes under a minute. Would you like a quick walkthrough of the blocking steps?",3,5,4,"The core steps (freeze in the app, report the card lost/stolen for a free replacement, and report unrecognised transactions) match the reference, but the answer invents a 24/7 hotline, a 'block all cards at once' option, and a 5–7 business day delivery timeline, and contradicts itself by claiming an",12.3,,0.3,0.2
+RAG + agents,I was at the ATM trying to made a withdraw and I was declined.,declined_cash_withdrawal,declined_cash_withdrawal,True,0.9205213785171509,False,False,True,2,0.0,"Sorry about that! A cash withdrawal can be declined for a few reasons [Why was my cash withdrawal declined]:
+
+- Insufficient balance
+- Wrong PIN entered
+- ATM withdrawals switched off in your card settings
+- Daily limit of 1,000 USD reached
+- The ATM doesn't support our cards
+
+**What to do:** Open the app and check the declined transaction — it usually shows the reason. Then try again or use a different ATM.
+
+If it keeps happening, let me know and I can connect you with a human agent.",5,5,5,"The answer accurately reproduces all decline reasons and the resolution steps from the reference article (check the declined transaction in the app, then retry or use another ATM), directly addressing the customer's issue with no invented facts.",14.3,6.0,0.4,0.3
+LLM only (no RAG),I was at the ATM trying to made a withdraw and I was declined.,declined_cash_withdrawal,declined_cash_withdrawal,True,0.9205213785171509,False,False,False,2,0.0,"Sorry about that — let's figure it out! A few common reasons for a declined withdrawal:
+
+1. **Daily limit reached** – ATM withdrawals are capped per day (check your limit in the app).
+2. **Insufficient available balance** – Pending transactions or holds may reduce what you can access.
+3. **Card status** – The card may be blocked, frozen, or expired.
+4. **ATM issue** – Some machines are temporarily offline or out of cash.
+
+**What to do next:**
+- Check your balance and card status in the app.
+- Try a different ATM.
+- If it still fails, we can review your account and unblock your card if needed.
+
+Would you like me to check your card status or daily limit?",3,4,3,"The answer correctly cites insufficient balance and daily limits, but invents unsupported causes (card blocked/frozen/expired, ATM out of cash or offline) and omits article-supported reasons (wrong PIN, ATM withdrawals setting switched off) plus the key step of checking the declined transaction in t",15.6,,0.4,0.3
+RAG + agents,I need help cancelling a transaction.,cancel_transfer,cancel_transfer,True,0.9177042841911316,False,False,True,2,0.0,"I can help with that! Here's what you need to know [Cancelling a transfer]:
+
+**If the transfer is still ""Pending"":**
+1. Open the transaction in the app
+2. Tap ""Cancel transfer""
+3. The money returns to your balance immediately
+
+**If the transfer is already completed:**
+Unfortunately, completed transfers can't be cancelled. You can:
+- Contact the recipient and ask for the money back, or
+- Contact us if you believe the transfer was sent by mistake
+
+If this was a card payment rather than a transfer, let me know — the process is a bit different (it may involve a dispute with the merchant). Is there anything else I can help with?",5,5,4,"All steps and limitations quoted (Pending-only cancellation, immediate refund to balance, contacting recipient or support for completed transfers) match the reference articles exactly, and the answer directly addresses the vague request while offering the dispute path for card payments, though it om",17.5,6.6,0.4,0.3
+LLM only (no RAG),I need help cancelling a transaction.,cancel_transfer,cancel_transfer,True,0.9177042841911316,False,False,False,2,0.0,"I'd be happy to help! To get started, could you tell me a bit more about the transaction?
+
+1. **Type**: Was it a card payment, bank transfer, or direct debit?
+2. **Status**: Is it still pending, or has it already been completed?
+3. **When**: Did it happen today or earlier?
+
+**Quick tips in the meantime:**
+- **Pending card payments** can sometimes be stopped via the app: go to *Accounts → Transactions → select the payment → Cancel* (if available).
+- **Completed transfers** usually can't be cancelled, but we can help you request the money back from the recipient.
+- **Unauthorized transactions** should be reported right away so we can block your card and open a dispute.
+
+Share the details and I'll guide you through the next steps!",3,4,3,"The transfer-specific guidance (pending transfers can be cancelled in-app, completed ones cannot and require contacting the recipient) matches the reference, but the answer adds unsupported claims about card payments, direct debits, blocking the card and opening disputes, and it never clearly states",16.4,,0.5,0.7
+RAG + agents,Is there a fee for withdrawing cash?,cash_withdrawal_charge,cash_withdrawal_charge,True,0.930213451385498,False,False,True,2,0.0,"Yes — here's how it works:
+
+- **Free allowance:** Withdrawals are free up to **200 USD per month**. You can check your remaining allowance under **Account > Plan**.
+- **After that:** We charge **2% of the amount withdrawn**, with a minimum of **1 USD**.
+- **ATM operator fees:** The ATM owner may add its own separate fee — this is always shown on the ATM screen before you confirm, so you can cancel if you don't agree.
+
+You can use any ATM displaying the Visa or Mastercard logo, worldwide [Cash withdrawal fees] [Which ATMs can I use].
+
+Is there anything else I can help you with?",5,5,5,"The answer accurately states the 200 USD monthly free allowance, the 2% fee with 1 USD minimum, the ATM operator fee shown on screen, and where to check remaining allowance, all directly supported by the reference articles and fully addressing the customer's question.",15.5,6.0,0.5,0.3
+LLM only (no RAG),Is there a fee for withdrawing cash?,cash_withdrawal_charge,cash_withdrawal_charge,True,0.930213451385498,True,False,False,2,0.0,"Great question! Here's a quick overview of our cash withdrawal fees:
+
+- **Our ATMs:** Free withdrawals, always.
+- **Other ATMs (domestic):** 2 free withdrawals per month, then €1.50 each.
+- **International withdrawals:** €2.00 plus a 1% currency conversion fee for non-euro transactions.
+
+💡 **Tip:** Using one of our ATMs or partner networks is always the cheapest option.
+
+You can find the full fee schedule in your online banking under ""Rates & Fees."" If you'd like, tell me where you're planning to withdraw and I'll give you the exact cost. Is there anything else I can help with?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",1,4,2,"The answer invents an entirely different fee structure (free always, 2 free withdrawals then €1.50, €2.00 + 1% international) instead of the reference's free up to 200 USD/month then 2% with a 1 USD minimum, and it omits the ATM owner's separate on-screen fee and how to check the remaining allowance",14.3,,0.4,0.2
+RAG + agents,Trouble transferring transaction contact for help,declined_transfer,beneficiary_not_allowed,False,0.6339417695999146,False,False,False,2,0.0,"Sorry to hear you're having trouble with a transfer! Here's what might help:
+
+- **Transfer failed?** Check the recipient's details and try again — the money should return to your balance, usually within 2 working days. [My transfer failed]
+- **Recipient hasn't received it?** Domestic transfers usually arrive within 1 working day, international within 3. If the status is ""Completed"", share the transfer confirmation with them for their bank to trace. [Recipient has not received my transfer]
+- **Can't add a beneficiary?** Double-check the name, account number and sort code/IBAN. [Why I can't add a beneficiary]
+
+If none of this resolves it, I can connect you with a human agent — just let me know!",5,4,4,"All claims (2-working-day refund, 1/3 working-day arrival, beneficiary detail checks) are directly supported by the articles, and the answer reasonably covers the vague transfer issue and offers human help, but it omits the articles' explicit guidance to contact support if 5 working days pass.",14.3,5.5,0.4,0.2
+LLM only (no RAG),Trouble transferring transaction contact for help,declined_transfer,beneficiary_not_allowed,False,0.6339417695999146,True,False,False,2,0.0,"Sorry you're having trouble with a transfer! Let's sort it out quickly.
+
+**Quick checks first:**
+- Confirm the recipient's details (name, IBAN/account number) are correct
+- Make sure you haven't hit your daily transfer limit
+- Check your balance and whether the transfer shows as ""pending"" in your app
+
+**Still stuck? Contact us:**
+- 💬 **In-app chat** – fastest option, available 24/7 (tap ""Support"" in the menu)
+- 📞 **Hotline:** +1 (800) 555-0123, Mon–Sun 8:00–22:00
+- ✉️ **Email:** support@supportpilotdemo.bank
+
+If the transfer failed or money left your account but didn't arrive, have the transaction reference number ready — it speeds things up.
+
+Can you tell me what exactly happened (error message, pending status, wrong recipient)? I'll guide you from there.
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,4,"The answer correctly advises verifying the recipient's name/account number/IBAN and using in-app chat, but it invents unsupported details (a hotline number, email address, 24/7 availability, daily transfer limits, pending-status checks) that appear nowhere in the reference article, while omitting th",14.9,,0.5,0.2
+RAG + agents,I have to have several disposable cards per day.,disposable_card_limits,disposable_card_limits,True,0.9180876016616821,False,False,True,2,0.0,"Good news — you can create up to **20 disposable virtual cards per day**, which should cover multiple cards daily [Disposable virtual card limits].
+
+To create one: go to **Cards > Add card > Disposable virtual card**. It appears instantly and is available on all plans [Getting a disposable virtual card].
+
+A couple of things to keep in mind:
+- Disposable cards can't be used for recurring payments, subscriptions or cash withdrawals [Disposable virtual card limits].
+- Card details regenerate automatically after each payment, adding extra security on unfamiliar sites [Getting a disposable virtual card].
+
+Is there anything else you'd like to know?",5,5,5,"The answer accurately cites the 20-per-day disposable card limit, the creation path, plan availability, and the usage restrictions, all directly supported by the reference articles and fully addressing the customer's need for multiple daily disposable cards.",12.6,5.8,0.4,0.2
+LLM only (no RAG),I have to have several disposable cards per day.,disposable_card_limits,disposable_card_limits,True,0.9180876016616821,True,False,False,2,0.0,"Great news — that's easy with us! 😊
+
+You can create disposable (single-use) virtual cards directly in the app or online banking:
+
+1. Go to **Cards → Virtual cards → Create disposable card**
+2. Set the limit and validity (up to 24 hours)
+3. Use it for online payments — it deletes itself after use
+
+**Limits:** you can create up to **10 disposable cards per day**, free of charge. If you regularly need more, our **Premium plan** raises the limit to 25 per day.
+
+Tip: disposable cards are perfect for subscriptions or unfamiliar online shops — your main card stays protected.
+
+Would you like a step-by-step guide with screenshots, or is there a specific payment you're trying to set up?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",1,4,3,"The answer contradicts the reference on the key fact (states 10 disposable cards per day instead of 20), invents a Premium plan raising the limit to 25 and a 24-hour validity, and wrongly claims disposable cards are ideal for subscriptions, which the reference explicitly forbids, while omitting the ",13.8,,0.4,0.2
+RAG + agents,"What do I do if an ATM ""stole"" my card?",card_swallowed,card_swallowed,True,0.9100198745727539,False,False,True,2,0.0,"Sorry that happened! Here's what to do [An ATM kept my card]:
+
+1. **Freeze your card** right away in the app under Cards.
+2. Unfortunately, we can't retrieve the card from the ATM for security reasons.
+3. **Order a replacement** via Cards > Replace card — it's free when an ATM has kept your card.
+
+If you notice any transactions you don't recognise, let us know. Would you like me to connect you with a human agent to help with the replacement?",5,5,5,"The answer accurately reproduces the ATM-retained-card procedure (freeze in app, card cannot be retrieved, free replacement via Cards > Replace card) and adds a reasonable fraud-reporting note, directly and completely addressing the customer's issue.",12.8,5.8,0.5,0.2
+LLM only (no RAG),"What do I do if an ATM ""stole"" my card?",card_swallowed,card_swallowed,True,0.9100198745727539,True,False,False,2,0.0,"Don't worry — this happens! Here's what to do:
+
+1. **Wait 1–2 minutes** — the ATM may return the card, especially if it was retained for security reasons (e.g., wrong PIN entered 3 times).
+2. **Block the card right away** if it's not returned — you can do this in the app or by calling our 24/7 hotline. This protects you from fraud.
+3. **Note the details**: ATM location, time, and any message on the screen.
+4. **Contact us** to order a free replacement card.
+5. If it's **our bank's ATM**, visit the branch during business hours — retained cards can often be retrieved there.
+
+Need help blocking your card now? Just say the word! 🔒
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,4,"The answer correctly advises freezing/blocking the card in the app and ordering a free replacement, but invents unsupported claims that the ATM may return the card after 1–2 minutes, that a 24/7 hotline exists, and that retained cards can be retrieved at a branch — directly contradicting the referen",12.8,,0.4,0.3
+RAG + agents,"I do not remember the code, what should I do?",passcode_forgotten,passcode_forgotten,True,0.9224636554718018,False,False,True,2,0.0,"Could you tell me which code you mean? Here's help for each:
+
+- **App passcode**: On the login screen tap ""Forgot passcode"". We'll email a link to your registered email and ask for a selfie to verify it's you, then you can set a new 6-digit passcode [I forgot my app passcode].
+- **Card activation code**: This is the 6-digit code printed on the letter that came with your card. If you can't find it, note that your first chip-and-PIN payment or ATM withdrawal also activates the card automatically [Activating your new card].
+- **Top-up card verification code**: Check the description of the small temporary charge on your card statement — the 4-digit code is there [Verifying a top-up card].
+
+If you've lost the activation letter, let me know and I can connect you with a human agent.",5,5,5,"The answer correctly disambiguates the three possible codes and accurately reproduces the reference steps for passcode reset, card activation (including the automatic activation via first chip-and-PIN payment/ATM withdrawal), and top-up card verification, with only a benign offer of human-agent esca",12.5,5.6,0.4,0.2
+LLM only (no RAG),"I do not remember the code, what should I do?",passcode_forgotten,passcode_forgotten,True,0.9224636554718018,True,False,False,2,0.0,"No worries — this happens often! Here's what to do depending on the code:
+
+- **App or online banking password:** Tap ""Forgot password?"" on the login screen and follow the steps to reset it via your registered phone or email.
+- **Card PIN:** You can request a PIN reminder or change it in the app under *Cards → Settings*, or visit any branch with your ID.
+- **One-time SMS code:** Simply request a new one — it's only valid for a few minutes.
+
+If none of these work or you're locked out, contact our support line or visit a branch with your ID for verification.
+
+Could you tell me which code you're having trouble with? I'll give you more specific steps. 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents unsupported details (card PIN reminders, Cards → Settings menu, branch visits, SMS code expiry) and omits the actual reference steps (tap ""Forgot passcode"", receive email link, take a selfie, set a new 6-digit passcode), so it is largely ungrounded and doesn't fully resolve the is",13.1,,0.3,0.2
+RAG + agents,How can someone send me money?,receiving_money,receiving_money,True,0.9522719979286194,False,False,True,2,0.0,"To receive money, just share your account details with the sender — you'll find them in **Account > Details** [Receiving money into my account].
+
+A few things to know:
+- **Domestic transfers** arrive in USD; **international transfers** are supported in many currencies [Receiving money into my account].
+- **From another bank:** the sender can send a bank transfer to your details, or you can top up your own account by card for an instant top-up [Transferring money into my account].
+- **From other customers of our bank:** transfers arrive **instantly** [Receiving money into my account].
+
+For large deposits, we may ask you to verify the source of funds by uploading a document (e.g. payslip or bank statement) — reviewed within 2 working days [Verifying the source of funds].",5,5,5,"Every claim (account details location, USD domestic and multi-currency international transfers, instant transfers from other bank customers, card top-up, and source-of-funds verification within 2 working days) is directly supported by the cited articles, and the answer fully explains how a sender ca",14.9,5.6,0.3,0.2
+LLM only (no RAG),How can someone send me money?,receiving_money,receiving_money,True,0.9522719979286194,False,False,False,2,0.0,"Great question! There are a few easy ways for someone to send you money:
+
+1. **Bank transfer** – Share your account number and our bank details (name: SupportPilot Demo Bank, plus your IBAN/SWIFT code for international transfers).
+2. **Instant/local payment** – If they bank with us or use a supported payment network, they can send money instantly using just your registered mobile number or email.
+3. **International transfers** – They can use SWIFT with your IBAN; transfers usually take 1–3 business days.
+
+💡 **Tip:** You can find all your transfer details in the app under **Account → Account Details**, where you can also share them directly.
+
+Is there anything else I can help you with?",3,5,4,"The core guidance (share account details from Account > Details, instant arrival for other bank customers, international transfers in many currencies) matches the reference, but the answer invents specifics not supported by the articles — the bank name 'SupportPilot Demo Bank', sending via registere",16.7,,0.3,0.2
+RAG + agents,Payments from my disposable virtual card don't work,virtual_card_not_working,virtual_card_not_working,True,0.9259359836578369,False,False,True,2,0.0,"Sorry about that! Here are the most common causes:
+
+1. **Check the basics** – make sure the card isn't frozen, online payments are enabled in Cards > Security, and you entered the correct expiry date and CVV. [My virtual card is not working]
+2. **Remember the card regenerates** – disposable cards get new details after every online payment, so saved or previously used details will no longer work. [Disposable virtual card limits]
+3. **Check the payment type** – disposable cards can't be used for recurring payments, subscriptions or cash withdrawals, and some merchants don't accept virtual cards for deposits. [Disposable virtual card limits] [My virtual card is not working]
+
+If it still fails, try creating a new virtual card. [My virtual card is not working]
+
+Still stuck? I can connect you with a human agent.",5,5,5,"All claims (frozen card, online payments toggle, expiry/CVV, regeneration after each payment, no recurring/subscriptions/cash withdrawals, merchant restrictions, creating a new card) are directly supported by the reference articles and the answer gives the customer actionable troubleshooting steps f",12.4,6.2,0.4,0.3
+LLM only (no RAG),Payments from my disposable virtual card don't work,virtual_card_not_working,virtual_card_not_working,True,0.9259359836578369,False,False,False,2,0.0,"Sorry for the trouble! Let's check a few things:
+
+1. **Card status** – Disposable virtual cards often expire after a single use or a set period. Check in the app whether your card is still active.
+2. **Balance & limits** – Make sure you have sufficient funds and haven't hit your daily limit.
+3. **Card lock** – Verify the card isn't frozen (check under Card settings).
+4. **Merchant type** – Some merchants (e.g., hotels, car rentals) don't accept virtual or single-use cards.
+
+If the card has expired or been used, simply generate a new disposable card in the app — it takes seconds.
+
+Still not working? Let me know the error message you see, and I'll connect you with a human agent. 💙",3,5,3,"The answer correctly covers the frozen-card check, merchant restrictions, and creating a new card, but omits the reference's key steps of enabling online payments in Cards > Security and verifying expiry date/CVV, while adding unsupported claims about single-use expiry, balance/daily limits, and spe",12.6,,0.5,0.2
+RAG + agents,What are the fees to get a physical card?,order_physical_card,order_physical_card,True,0.934305727481842,False,False,True,2,0.0,"Here's a quick breakdown of physical card fees:
+
+- **First physical card:** free [Getting a physical card]
+- **Additional cards:** 6 USD each (up to 3 cards per account) [Ordering an additional card]
+- **Delivery:** standard delivery is free; express delivery costs extra [Ordering a physical card, Ordering an additional card]
+
+The exact express delivery fee isn't specified in our help-centre articles. Would you like me to connect you with a human agent for that detail, or is there anything else I can help with?",5,5,5,"All fee claims (first card free, additional cards 6 USD each, max 3 cards, free standard delivery, extra for express) are directly supported by the reference articles, and the answer correctly notes the express fee is unspecified while offering further help.",12.3,5.9,0.5,0.8
+LLM only (no RAG),What are the fees to get a physical card?,order_physical_card,order_physical_card,True,0.934305727481842,True,False,False,2,0.0,"Great question! Here's a quick overview of our physical card fees:
+
+- **First debit card**: Free when you open an account
+- **Replacement card**: €3 (free if the card was faulty or expiring)
+- **Express delivery**: €5 (1–2 business days instead of 5–7)
+- **Premium metal card**: €15 one-time fee
+
+Credit card fees vary by product, so check the specific card's terms in the app under **Cards → Fees**.
+
+Would you like me to help you order a card or walk you through the delivery options? 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer correctly notes that standard delivery is free and that express delivery is an option, but it invents unsupported specifics (€3 replacement fee, €5 express fee, 1–2 vs 5–7 day timelines, €15 premium metal card, free first debit card) that appear nowhere in the reference article, while rel",12.9,,0.4,0.3
+RAG + agents,Why is it important to verify a top-up card?,verify_top_up,verify_top_up,True,0.9241504669189453,False,False,True,2,0.0,"Good question! Our help-centre articles explain *how* card verification works, but they don't state the reason *why* it's required, so I can't give you an official explanation.
+
+What the articles do cover [Verifying a top-up card]:
+- When you top up with a new card, a small temporary charge with a 4-digit code is placed.
+- You enter that code in the app to verify the card.
+- The temporary charge is refunded automatically within a few days.
+
+If you'd like to know the exact reason behind this requirement, I'm happy to connect you with a human agent who can explain further. Would you like me to do that?",5,5,4,"The answer makes no unsupported claims — it accurately states that the articles describe the verification process (temporary charge, 4-digit code, automatic refund within a few days) without inventing a rationale, directly addresses the customer's 'why' question by honestly noting it isn't documente",12.4,6.1,0.3,0.2
+LLM only (no RAG),Why is it important to verify a top-up card?,verify_top_up,verify_top_up,True,0.9241504669189453,True,False,False,2,0.0,"Great question! Verifying a top-up card protects you and your money in several ways:
+
+- **Fraud prevention** – It confirms the card is genuine and hasn't been stolen or counterfeited.
+- **Account security** – It stops unauthorized top-ups from compromised cards being linked to your account.
+- **Legal compliance** – Banks are required to verify funding sources (anti-money laundering rules).
+- **Avoiding reversals** – If a card turns out to be fraudulent, the funds can be clawed back, leaving you out of pocket.
+
+Verification usually takes just a moment and keeps your account safe and fully functional. If you're having trouble verifying a card, I'm happy to help you through it! 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents unsupported rationales (fraud prevention, AML legal compliance, clawbacks) and omits the only reference-backed facts — the small temporary charge with a 4-digit code, entering it in the app, and its automatic refund within a few days.",12.8,,0.4,0.2
+RAG + agents,Am I able to get a second card?,getting_spare_card,getting_spare_card,True,0.9194899797439575,False,False,True,2,0.0,"Yes! You can have up to 3 physical cards linked to the same account — for example, a spare card for travel.
+
+To order one:
+1. Go to **Cards > Order another card**.
+
+Each additional physical card costs **6 USD**, plus delivery if you choose express shipping. [Ordering an additional card]",5,5,5,"The answer accurately states the 3-card limit, the Cards > Order another card step, and the 6 USD cost plus express delivery, all directly supported by the reference article and fully addressing the customer's question.",12.4,5.9,0.4,0.3
+LLM only (no RAG),Am I able to get a second card?,getting_spare_card,getting_spare_card,True,0.9194899797439575,True,False,False,2,0.0,"Yes, in most cases you can! You have two options:
+
+1. **Second card for yourself** – handy for separating spending or as a backup.
+2. **Additional card for someone else** – e.g., a partner or family member as a secondary cardholder (usually 16+).
+
+**How to order:** Log into the app → *Cards* → select your card → *Order additional card*. You'll need to verify the secondary cardholder's details if applicable.
+
+**Good to know:** Additional cards may carry a small annual fee, and transactions all appear on your main account statement.
+
+Would you like me to walk you through the steps in the app, or connect you with an advisor to get it sorted?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,3,"The answer correctly states that extra cards are possible and points to the Cards menu, but it invents unsupported details (secondary cardholder for a partner/family member, age 16+, identity verification, and a 'small annual fee' instead of the documented 6 USD per-card price) and omits the 3-card ",12.3,,0.3,0.2
+RAG + agents,how secure is a disposable virtual card,get_disposable_virtual_card,get_disposable_virtual_card,True,0.8268234729766846,False,False,True,2,0.0,"Disposable virtual cards are designed with security in mind:
+
+- **New details after every payment** – the card's details are regenerated automatically after each online payment, so stolen details quickly become useless [Getting a disposable virtual card, Disposable virtual card limits].
+- **Great for unfamiliar websites** – because the details change, they're a safe choice when shopping on sites you don't know well [Getting a disposable virtual card].
+
+A couple of things to keep in mind:
+- They can't be used for recurring payments, subscriptions or cash withdrawals [Disposable virtual card limits].
+- You can create up to 20 disposable cards per day [Disposable virtual card limits].
+
+Is there anything else you'd like to know?",5,5,4,"All claims (details regenerate after each online payment, suitability for unfamiliar websites, no recurring payments/subscriptions/cash withdrawals, 20 cards per day) are directly supported by the cited articles and the answer addresses the security question, though it omits the freeze/report-card s",12.8,5.9,0.5,0.3
+LLM only (no RAG),how secure is a disposable virtual card,get_disposable_virtual_card,get_disposable_virtual_card,True,0.8268234729766846,False,False,False,2,0.0,"Great question! Disposable virtual cards are one of the safest ways to pay online. Here's why:
+
+- **One-time use**: Each card gets a unique number that becomes useless after the transaction — merchants never see your real card details.
+- **Breach-proof**: If a merchant's database is hacked, the stolen number can't be reused.
+- **Spending controls**: You can set limits, expiry dates, or lock the card to a specific merchant.
+
+A few things to keep in mind:
+- Recurring subscriptions may fail if the card expires between charges.
+- It doesn't protect against non-delivery of goods — disputes still go through our normal process.
+
+You can generate one in the app under **Cards → Virtual Cards**. Anything else I can help with?",3,5,4,"The answer directly addresses the security question and correctly cites that card details change after each payment, but it invents unsupported features (spending limits, expiry dates, merchant locking, dispute process) and gives a slightly wrong navigation path (Cards → Virtual Cards instead of Car",12.5,,0.5,0.3
+RAG + agents,How do I apply for a refund?,request_refund,request_refund,True,0.9211618900299072,False,False,True,2,0.0,"Here's how to get a refund:
+
+1. **Contact the merchant first** – refunds for purchases are handled by them.
+2. **If the merchant doesn't help**, open a dispute in the app on the transaction: tap **""Something's wrong"" > ""Dispute""**.
+3. Make sure to raise the dispute **within 120 days** of the payment.
+
+Tip: once a merchant approves a refund, it can take up to 5 working days to be sent and may show as pending for a few more days [Requesting a refund, My refund is not showing].
+
+Anything else I can help with?",5,5,5,"All claims (merchant handles refunds, in-app dispute path via ""Something's wrong"" > ""Dispute"", 120-day window, 5 working days plus pending days) are directly supported by the reference articles, and the answer gives the customer the complete step-by-step process for requesting a refund.",12.4,5.5,0.4,0.2
+LLM only (no RAG),How do I apply for a refund?,request_refund,request_refund,True,0.9211618900299072,True,False,False,2,0.0,"Hi! Requesting a refund is quick and easy:
+
+1. **Log in** to the SupportPilot app or online banking
+2. **Find the transaction** in your account history
+3. Tap **""Request refund""** or **""Report a problem""**
+4. Select the reason, add a short description, and submit
+
+You'll get a confirmation right away, and our team typically reviews requests within **5–10 business days**. For card disputes, you can also call the number on the back of your card.
+
+💡 If it's a bank fee (like an overdraft charge), just ask — we can often waive it on the spot.
+
+Need help with a specific transaction? Share the details and I'll guide you through it! 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents an unsupported refund workflow (SupportPilot app/online banking, a ""Request refund"" button, 5–10 business day review, calling the card issuer, on-the-spot fee waivers) and omits the reference's key points that refunds must first be sought from the merchant and that disputes must b",12.7,,0.3,0.2
+RAG + agents,Help me. There is a Direct Debit that I didn't make.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.9180316925048828,False,False,True,2,0.0,"Sorry about that — let's sort it out quickly [I don't recognise a direct debit]:
+
+1. Go to **Account > Direct debits** and check the company name and the date the mandate was set up. Companies sometimes appear under a different name on statements.
+2. If you're sure you didn't authorise it, **cancel the direct debit in the app** and contact us.
+3. Under the **direct debit guarantee**, you can claim a refund of unauthorised payments.
+
+Would you like me to connect you with a human agent to start the refund claim?",5,5,5,"The answer accurately reproduces the reference guidance (check Account > Direct debits for company name and mandate date, cancel in-app and contact us, refund under the direct debit guarantee) and directly addresses the customer's unrecognised direct debit with all necessary steps.",13.7,5.7,0.3,0.2
+LLM only (no RAG),Help me. There is a Direct Debit that I didn't make.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.9180316925048828,False,False,False,2,0.0,"I'm sorry to hear that — let's get this sorted quickly.
+
+1. **Request an immediate refund** — under the Direct Debit Guarantee, you're entitled to a full and immediate refund for any debit taken in error. I can start this for you now, or you can call us or visit a branch.
+2. **Cancel the mandate** — we'll block any further payments to that company.
+3. **Check for fraud** — if you don't recognise the company at all, we'll treat this as potential fraud and secure your account.
+
+To act right away, could you tell me the **date, amount, and payee name** shown for the debit?",4,5,4,"The answer correctly cites the Direct Debit Guarantee refund and cancelling the mandate, and directly addresses the customer's concern, but adds unsupported elements (branch visits, agent-initiated refunds, fraud/account-securing handling) and omits the reference's step of checking the company name ",14.1,,0.4,0.3
+RAG + agents,My top up was denied in the app.,top_up_failed,top_up_failed,True,0.910744309425354,False,False,True,2,0.0,"Sorry about that! A top-up can be denied for a few reasons [My top-up failed]:
+
+- Your card issuer declined the payment
+- The card isn't supported
+- The card details entered were incorrect
+- The top-up would exceed your limits
+
+Here's what you can do:
+
+1. Double-check your card details and try again.
+2. Contact your card issuer to see if they blocked it.
+3. Top up by bank transfer instead.
+
+If you'd like, I can connect you with a human agent to look into it further.",5,5,5,"The answer accurately reproduces the reasons a top-up can fail and the recommended remedies (recheck details, contact issuer, use bank transfer) from the reference article, directly addresses the customer's denied top-up, and provides actionable next steps.",13.1,5.9,0.5,0.2
+LLM only (no RAG),My top up was denied in the app.,top_up_failed,top_up_failed,True,0.910744309425354,False,False,False,2,0.0,"Sorry about that! Let's sort it out. A top-up is usually denied for one of these reasons:
+
+1. **Card limit reached** – check your daily/monthly top-up limit in the app.
+2. **Insufficient funds** or the card is expired/blocked.
+3. **Card issuer declined it** – your bank may block online payments; try enabling online transactions or use another card.
+4. **Details mismatch** – make sure the card number, expiry date, and CVV are correct.
+
+**What to try:** wait a few minutes and retry, or top up via bank transfer instead.
+
+If it still fails, let me know the exact error message and the last 4 digits of the card, and I'll check it on our side.",4,5,4,"The answer correctly lists the article's failure reasons (issuer decline, wrong details, exceeding limits) and the recommended remedies (retry, check with issuer, top up by bank transfer), but adds a few unsupported specifics such as checking daily/monthly limits in the app, waiting a few minutes, a",12.3,,0.4,0.2
+RAG + agents,"Hello, My money went through for my purchase but now I got contacted from the seller noting that they didn't receive it. Then the money was returned to my account and I'm not sure why this occurred. So if you can resolve this issue please.",reverted_card_payment?,reverted_card_payment?,True,0.9302541017532349,False,False,True,2,0.0,"Hi there! Good news — this sounds like a reverted payment, and it's usually nothing to worry about.
+
+**What happened:** A payment is reverted when the merchant cancels it or doesn't confirm it in time. The reserved money then returns to your balance [A card payment was reverted].
+
+**What to do next:**
+1. Check that the money is back in your balance.
+2. If you still owe the seller, they can simply charge you again.
+3. If the reverted payment shows in your app but your balance did **not** increase, please contact us so we can look into it [A card payment was reverted].
+
+Would you like me to connect you with a human agent to check your balance?",5,5,5,"The answer correctly identifies the scenario as a reverted payment, explains the cause and that reserved money returns to the balance, and reproduces all the article's guidance (check balance, merchant may charge again, contact us if the reverted payment shows but balance didn't increase), directly ",17.0,7.3,0.4,0.3
+LLM only (no RAG),"Hello, My money went through for my purchase but now I got contacted from the seller noting that they didn't receive it. Then the money was returned to my account and I'm not sure why this occurred. So if you can resolve this issue please.",reverted_card_payment?,reverted_card_payment?,True,0.9302541017532349,False,False,False,2,0.0,"Hi there! Thanks for reaching out — I can help explain this.
+
+What you've described sounds like a **reversed or failed transaction**. This happens when the payment leaves your account but the seller's bank or payment processor doesn't complete the transfer. When that occurs, the funds are automatically returned to your account — usually within 3–5 business days.
+
+Here's what I'd suggest:
+
+1. **Check your account** to confirm the refund has landed.
+2. **Contact the seller** to confirm the order was cancelled or needs to be re-paid.
+3. If you still want the item, simply **retry the purchase**.
+
+If the money hasn't returned within 5 business days, or you spot a duplicate charge, let me know and I'll investigate the transaction for you. 😊",3,5,4,"The answer correctly identifies the scenario as a reverted payment and gives sensible steps, but it invents unsupported timelines ('within 3–5 business days', 'if the money hasn't returned within 5 business days') and omits the article's key guidance that the merchant may charge again and that the c",16.6,,0.3,0.2
+RAG + agents,How come I was charged extra when I withdrew cash?,cash_withdrawal_charge,cash_withdrawal_charge,True,0.9315482974052429,False,False,True,2,0.0,"There are two common reasons for an extra charge:
+
+1. **You used up your free allowance** – withdrawals are free up to 200 USD per month. After that, we charge 2% of the amount withdrawn (minimum 1 USD). You can check how much of your allowance is left under **Account > Plan**. [Cash withdrawal fees]
+2. **The ATM owner charged their own fee** – some ATM operators add a separate fee, which must be shown on the ATM screen before you confirm. [Cash withdrawal fees]
+
+If neither of these explains the charge and you don't recognise it, let me know and I can connect you with a human agent to look into it.",5,5,4,"All fee details (200 USD free allowance, 2% with 1 USD minimum, ATM owner fee shown on screen, checking Account > Plan) are directly supported by the reference articles and the answer addresses exactly why an extra charge may appear, though it omits the concrete step of freezing the card and reporti",12.7,5.6,0.5,0.3
+LLM only (no RAG),How come I was charged extra when I withdrew cash?,cash_withdrawal_charge,cash_withdrawal_charge,True,0.9315482974052429,True,False,False,2,0.0,"Good question! Extra charges on cash withdrawals usually come from one of these:
+
+- **Out-of-network ATM fee** – using an ATM outside our partner network
+- **ATM operator surcharge** – charged by the machine's owner (often shown on-screen before you confirm)
+- **Foreign transaction fee** – typically 1–3% if you withdrew abroad, plus possible currency conversion costs
+- **Monthly limit exceeded** – some accounts include only a set number of free withdrawals
+
+To pinpoint it, check the transaction details in your app — the fee is usually listed separately with a description.
+
+If you tell me the amount, date, and where you withdrew, I can help you figure out exactly which fee applied. And if it looks wrong, we'll gladly look into a refund!
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,4,2,"The answer invents fee types not in the reference (out-of-network fee, 1–3% foreign transaction fee, per-account free withdrawal counts) and omits the actual policy (free up to 200 USD/month, then 2% with a 1 USD minimum, and checking remaining allowance under Account > Plan), so it is largely unsup",12.3,,0.5,0.2
+RAG + agents,"Can anyone help me, I lost my wallet and they've started withdrawing from my account.",cash_withdrawal_not_recognised,cash_withdrawal_not_recognised,True,0.9099157452583313,False,False,True,2,0.0,"I'm sorry this happened — let's act quickly:
+
+1. **Freeze your card** in the app right away [I don't recognise a cash withdrawal].
+2. **Report the withdrawals** you didn't make using ""I don't recognise this"" on each transaction [I don't recognise a cash withdrawal].
+3. **Cancel the card**: go to Cards > Report card > Compromised — this cancels it and orders a **free replacement** with a new number [I think my card details were stolen].
+4. Our team will investigate and may ask a few questions about where your card was. Your money is protected when you report fraud promptly.
+
+Never share your PIN with anyone. Would you like me to connect you with a human agent to help with the investigation?",5,5,4,"All steps (freeze card, report each unrecognised transaction, cancel via Cards > Report card > Compromised with free replacement, investigation, PIN warning) are directly supported by the reference articles and address the customer's urgent fraud concern, though the answer omits the possibility that",14.7,5.8,0.4,0.2
+LLM only (no RAG),"Can anyone help me, I lost my wallet and they've started withdrawing from my account.",cash_withdrawal_not_recognised,cash_withdrawal_not_recognised,True,0.9099157452583313,False,False,False,2,0.0,"I'm so sorry this happened — let's act quickly:
+
+1. **Block your card now**: In the app, go to *Cards → Freeze/Block*, or call our 24/7 fraud line immediately.
+2. **Report the fraudulent withdrawals** so we can investigate and reverse unauthorized transactions.
+3. **Change your online banking password and PIN** right away.
+4. **File a police report** for the lost wallet — keep the reference number, as we may need it.
+5. **Review your transactions** and flag anything you don't recognize.
+
+Reported promptly, fraudulent transactions are typically fully refunded under consumer protection rules.
+
+Would you like me to walk you through blocking your card in the app step by step?",3,5,4,"The core steps (freeze the card in the app, report the unrecognised transaction, review transactions) match the article, but the answer adds unsupported claims about a 24/7 fraud line, filing a police report, changing an online-banking password, and guaranteed full refunds, and omits the article's m",13.9,,0.3,0.2
+RAG + agents,"Hi, I would like to file a claim for an inquiry. I am a frequent customer of the company in question and have never had any issue with my purchases, payments, or otherwise. However, the price deducted for an item I purchased a couple of weeks ago has been returned to my checking account. Was there an issue with my payment? The item has already been delivered to me.",reverted_card_payment?,reverted_card_payment?,True,0.898662269115448,False,False,True,2,0.0,"Hi! Thanks for explaining — this sounds like a **reverted payment**, not necessarily a problem with your account.
+
+Here's what likely happened [A card payment was reverted]:
+- A payment can be reverted when the merchant cancels it or doesn't confirm it in time. The reserved money then returns to your balance.
+- Since your item was already delivered, you may still owe the merchant — **they may charge you again**, so keep an eye on your account.
+
+What you can do:
+1. Contact the merchant to confirm the payment status and settle the amount if needed.
+2. If the reverted payment appears but your balance didn't actually increase, contact us and we'll look into it.
+
+Would you like me to connect you with a human agent for further help?",5,4,3,"All factual claims are drawn from the reverted-payment article, but the answer omits the key dispute/claim filing path (tap ""Something's wrong"" > ""Dispute"" within 120 days) that the customer explicitly asked about, and only vaguely points to contacting the merchant.",17.9,9.1,0.5,0.2
+LLM only (no RAG),"Hi, I would like to file a claim for an inquiry. I am a frequent customer of the company in question and have never had any issue with my purchases, payments, or otherwise. However, the price deducted for an item I purchased a couple of weeks ago has been returned to my checking account. Was there an issue with my payment? The item has already been delivered to me.",reverted_card_payment?,reverted_card_payment?,True,0.898662269115448,False,False,False,2,0.0,"Thanks for reaching out, and I understand the concern! A reversed payment usually isn't a problem on your end — common causes include a merchant processing error, a temporary authorization that expired, or the merchant refunding by mistake.
+
+A few practical steps:
+
+1. **Contact the merchant first** — since the item was delivered, they may have reversed the charge in error and could re-bill you.
+2. **Keep the funds available** — if the merchant re-attempts the charge, sufficient balance avoids complications.
+3. **Monitor your account** — watch for a new charge in the coming days.
+
+If you'd like, I can help you file a payment inquiry/dispute from our side. Just confirm the transaction date, amount, and merchant name, and we'll get started!",4,4,3,"The answer's core claims (merchant may cancel or fail to confirm, funds may be charged again, keep balance available, monitor for a new charge) are supported by the article, though 'temporary authorization expired' and 'refunding by mistake' are mild extrapolations, and it omits the article's key co",16.9,,0.5,0.2
+RAG + agents,Why was I charged an extra fee when using a card?,card_payment_fee_charged,card_payment_fee_charged,True,0.914091944694519,False,False,True,2,0.0,"There are a few common reasons for an extra card fee:
+
+1. **Foreign-currency payment** – payments in another currency are free up to 1,000 USD per month; above that a 0.5% fair-usage fee applies [Fee charged on a card payment].
+2. **Merchant surcharge** – some merchants add their own fee, which is outside our control [Fee charged on a card payment].
+3. **Other charges** – monthly plan fees, ATM withdrawals beyond your free allowance, or a hotel/rental pre-authorisation can also appear as extra charges [Unexpected extra charge on my statement].
+
+**What to do:** Tap the transaction in the app to see a breakdown of any fee we charged. If it still looks wrong, contact us in chat with the date and amount, and we'll take a closer look.",5,5,5,"The answer accurately lists all fee causes from the reference articles (foreign-currency fair-usage fee above 1,000 USD, merchant surcharges, plan/ATM/pre-authorisation charges) and provides the correct resolution steps (tap the transaction for a breakdown, contact chat with date and amount), with n",12.9,5.5,0.3,0.3
+LLM only (no RAG),Why was I charged an extra fee when using a card?,card_payment_fee_charged,card_payment_fee_charged,True,0.914091944694519,True,False,False,2,0.0,"Hi! Extra card fees usually come from a few common causes:
+
+- **Foreign transaction fee** – typically 1–3% when paying in another currency or with an international merchant.
+- **ATM fees** – for withdrawals outside our partner network, especially abroad.
+- **Cash advance fee** – for withdrawing cash with a credit card.
+- **Merchant surcharge** – some merchants add their own fee at checkout.
+
+If you tell me the date, amount, and merchant name of the charge, I can check the specific transaction for you. You can also find a full fee breakdown in the app under **Cards → Fees & limits**.
+
+Would you like me to look into a particular payment?
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",2,3,2,"The answer invents a 1–3% foreign transaction fee, ATM and cash advance fees, and an app path ('Cards → Fees & limits') that contradict the reference (which states a 0.5% fair-usage fee only above 1,000 USD/month in another currency and instructs tapping the transaction for a breakdown), and it omit",12.4,,0.4,0.3
+RAG + agents,Why do you keep declining my payment? I tried several times already with this card and it's just not working,declined_card_payment,declined_card_payment,True,0.9235780239105225,False,False,True,2,0.0,"Sorry for the frustration — let's get this sorted. Declines usually happen for one of these reasons [Why was my card payment declined]:
+
+1. **Insufficient balance** – check your available funds.
+2. **Card frozen or inactive** – check the card's status in the app [My card is not working].
+3. **Payment type disabled** – in Cards > Security, make sure the relevant option (e.g. online, contactless, ATM) is switched on.
+4. **Wrong PIN** or a merchant in a blocked category.
+
+The app usually shows the reason on the declined transaction — worth checking there. If everything looks fine, try a different terminal, and if the chip is damaged you can order a free replacement via Cards > Replace card [My card is not working].
+
+Still stuck? I can connect you with a human agent in chat.",5,5,5,"The answer accurately lists all decline reasons from the reference articles (insufficient balance, frozen/inactive card, disabled payment type in Cards > Security, wrong PIN, blocked merchant category), notes the app shows the decline reason, and adds the supported troubleshooting steps (different t",12.6,5.9,0.3,0.2
+LLM only (no RAG),Why do you keep declining my payment? I tried several times already with this card and it's just not working,declined_card_payment,declined_card_payment,True,0.9235780239105225,False,False,False,2,0.0,"I'm sorry for the frustration — declined payments are annoying, especially after several tries. Here are the most common causes:
+
+- **Insufficient funds** or the amount exceeding your daily limit
+- **Card details entered incorrectly** (number, expiry date, or CVV)
+- **Card not activated** or recently expired
+- **Online or international payments blocked** in your card settings
+- **Security block** triggered by unusual activity
+
+Quick things to try: double-check the card details, test a small amount, or use another payment method if available.
+
+If it still fails, I'd recommend checking your card status in the app or calling our card support line so an agent can see the exact decline reason on your account. Would you like help with anything else?",3,5,3,"The answer is on-topic and empathetic, but it invents several causes not in the reference (daily limit, incorrectly entered details, unactivated/expired card, unusual-activity security block, testing a small amount, a 'card support line') while omitting key reference points (frozen card, wrong PIN, ",12.3,,0.3,0.2
+RAG + agents,I would like to make a transfer. How much does it cost?,top_up_by_bank_transfer_charge,top_up_by_bank_transfer_charge,True,0.9318410158157349,False,False,True,2,0.0,"Great question! Here's a quick breakdown:
+
+- **Domestic transfers:** free [Fees on transfers]
+- **International transfers:** 0.3% of the amount plus 1 USD. The exact fee is shown before you confirm. Note that intermediary banks may deduct their own fees, so the recipient could receive slightly less [Fees on transfers]
+- **Topping up by bank transfer:** free — though your other bank may charge you for sending it [Fees for top-up by bank transfer]
+
+If you'd also like to exchange currency as part of the transfer, exchanging is free up to 1,000 USD per month on working days; above that or on weekends, a 0.5% fee applies [Currency exchange fees].
+
+Anything else I can help with?",5,5,5,"All fee claims (free domestic transfers, 0.3% + 1 USD international with pre-confirmation display and intermediary bank deductions, free top-up with possible sending-bank charges, and the currency exchange allowance/0.5% fee) are directly supported by the reference articles and the answer fully addr",14.3,5.6,0.4,0.2
+LLM only (no RAG),I would like to make a transfer. How much does it cost?,top_up_by_bank_transfer_charge,top_up_by_bank_transfer_charge,True,0.9318410158157349,True,False,False,2,0.0,"Great question! Here's a quick overview of our transfer fees:
+
+- **Standard online transfers (domestic/SEPA):** Free of charge 🎉
+- **Instant transfers:** €0.25 per transaction
+- **International transfers (outside SEPA):** From €2.50, depending on the destination and currency
+- **Transfers at a branch:** €1.50 per transaction
+
+The exact cost depends on the type of transfer, the amount, and the destination. You'll always see the fee before confirming the transfer in the app, so there are no surprises.
+
+Would you like help setting up a transfer, or do you need details for a specific country? I'm happy to assist! 😊
+
+_I've also flagged this conversation for a human support specialist, who will follow up to make sure your issue is fully resolved._",1,3,2,"The answer invents specific fees (€0.25 instant, €2.50 international, €1.50 branch) that appear nowhere in the reference, which states only that bank-transfer top-ups are free (with possible fees from the customer's own bank), and it omits the key instruction to use the account details under Account",13.2,,0.3,0.2
+RAG + agents,Why does it say pending cash withdrawal on my statement?,pending_cash_withdrawal,pending_cash_withdrawal,True,0.9201999306678772,False,False,True,2,0.0,"A cash withdrawal can show as **pending** because the ATM operator needs to confirm the transaction — this can take **up to 2 working days** before it's finalised on your statement [Cash withdrawal is pending].
+
+If the cash was dispensed correctly, no action is needed; it will settle on its own.
+
+If you **didn't receive the cash** and the withdrawal stays pending, please contact us so we can look into it [Cash withdrawal is pending].",5,5,4,"The answer accurately cites the reference that ATM withdrawals can remain pending for up to 2 working days while the operator confirms the transaction and advises contacting support if cash was not received, though it omits the branch for a withdrawal the customer does not recognise (freeze card / r",12.6,5.8,0.4,0.2
+LLM only (no RAG),Why does it say pending cash withdrawal on my statement?,pending_cash_withdrawal,pending_cash_withdrawal,True,0.9201999306678772,False,False,False,2,0.0,"Great question! A ""pending"" cash withdrawal simply means the transaction has been authorized but hasn't fully processed yet. This is completely normal, especially with ATM withdrawals.
+
+Here's what's happening:
+- The amount is **reserved** from your available balance right away
+- It usually **finalizes within 1–3 business days**, then shows as a completed transaction on your statement
+
+A few things to keep in mind:
+- The final amount may adjust slightly (e.g., if fees or currency conversion apply)
+- If a pending withdrawal stays stuck for more than 5 business days, or the amount looks wrong, please contact our support team so we can investigate
+
+Is there anything else about your statement I can help clarify?",3,5,3,"The answer correctly explains that a pending ATM withdrawal is normal while the transaction is being confirmed, but it contradicts the reference by stating a 1–3 business day finalization and an invented 5-business-day threshold (reference says up to 2 working days), and adds unsupported claims abou",12.4,,0.3,0.2
+RAG + agents,I had a duplicate card and got charged twice. How do I resolve this?,transaction_charged_twice,transaction_charged_twice,True,0.9157101511955261,False,False,True,2,0.0,"Sorry about that! Here's what to do [I was charged twice]:
+
+1. **Check if one charge is pending** – Merchants sometimes place a temporary authorisation plus a final charge, which can look like a duplicate. The pending one usually disappears within 7 days.
+2. **If both payments are completed**, contact the merchant first and ask them to reverse the duplicate.
+3. **If the merchant can't help**, open a dispute in the app on the duplicate transaction.
+
+Note: our help-centre articles don't cover duplicate cards specifically — if you have two cards and need one cancelled, I can connect you with a human agent.",5,5,5,"The answer accurately reproduces the 'charged twice' article's steps (pending authorisation disappearing within 7 days, contacting the merchant, then disputing in the app) and appropriately notes that duplicate-card cancellation isn't covered by the referenced articles, giving the customer a complet",13.6,5.8,0.3,0.2
+LLM only (no RAG),I had a duplicate card and got charged twice. How do I resolve this?,transaction_charged_twice,transaction_charged_twice,True,0.9157101511955261,False,False,False,2,0.0,"Sorry about that — let's get it sorted! Here's what to do:
+
+1. **Check the transactions** in the app to confirm both charges are identical (same merchant, amount, date).
+2. **Contact the merchant first** — duplicate charges are often processing errors they can reverse within a few business days.
+3. **If the merchant can't help**, file a dispute with us: go to the transaction in the app → tap ""Report a problem"" → select ""Duplicate charge."" Include any receipts or merchant correspondence.
+4. **If the duplicate card is lost or compromised**, freeze it in the app and we'll issue a replacement.
+
+Disputes are typically resolved within 10 business days. Need help starting the dispute now?",3,4,3,"The core flow (contact merchant first, then open an in-app dispute on the duplicate transaction) matches the reference, but the answer omits the key point that one charge may be a temporary authorisation/pending that disappears within 7 days, and adds unsupported specifics (10-business-day dispute r",13.5,,0.5,0.2
+RAG + agents,Why is a payment showing up on my card as pending?,pending_card_payment,pending_card_payment,True,0.9190028309822083,False,False,True,2,0.0,"Card payments show as **pending** until the merchant confirms them — this usually takes **1 to 3 working days**. The money is reserved on your balance but hasn't actually been sent to the merchant yet [Card payment is pending].
+
+**Good to know:** If a payment stays pending for more than 7 days, it's normally released back to your balance automatically [Card payment is pending].
+
+Is there anything else you'd like to know about this payment?",5,5,5,"The answer accurately reproduces the reference article's explanation (pending until merchant confirms, 1–3 working days, money reserved, auto-release after 7 days) and directly addresses the customer's question with no unsupported claims.",12.6,5.7,0.4,0.2
+LLM only (no RAG),Why is a payment showing up on my card as pending?,pending_card_payment,pending_card_payment,True,0.9190028309822083,False,False,False,2,0.0,"Great question! A ""pending"" payment means the merchant has placed a temporary hold on your card, but the transaction hasn't been fully processed yet. This is completely normal.
+
+A few things to know:
+
+- **Timing:** Most pending transactions clear within 1–5 business days, depending on the merchant.
+- **Amount changes:** The final amount may differ slightly — for example, restaurants, hotels, and gas stations often authorize a higher amount first.
+- **Dropped holds:** If a transaction is cancelled, the pending hold should disappear automatically.
+
+If a pending charge stays longer than 7 business days, or you don't recognize it, let us know and we'll investigate right away. Is there a specific transaction you're asking about?",3,5,4,"The answer directly explains the pending hold and gives a timeline, but it deviates from the references by stating 1–5 business days instead of 1–3 working days, adding unsupported claims about higher authorizations and dropped holds, and contradicting the article by saying a 7-day pending charge sh",12.4,,0.4,0.2
+RAG + agents,I bought something but now I would like a refund. How do I do that?,request_refund,request_refund,True,0.9200379848480225,False,False,True,2,0.0,"Happy to help! Here's what to do:
+
+1. **Contact the merchant first** — refunds for purchases are handled by them. [Requesting a refund]
+2. **If the merchant won't help**, open a dispute in the app: tap the transaction > ""Something's wrong"" > ""Dispute"". Disputes must be raised within 120 days of the payment. [Requesting a refund]
+3. **Waiting on a refund?** Merchants can take up to 5 working days to send it after approving, and it may show as pending a few more days. If it's been more than 15 days since they confirmed it, ask them for the refund reference (ARN) and contact us with it. [My refund is not showing]
+
+Anything else I can help with?",5,5,5,"Every step, timeline, and detail (merchant-first, in-app dispute path, 120-day window, 5 working days, 15 days, ARN) is directly supported by the reference articles and the answer fully addresses how to request a refund.",13.9,6.1,0.5,0.3
+LLM only (no RAG),I bought something but now I would like a refund. How do I do that?,request_refund,request_refund,True,0.9200379848480225,False,False,False,2,0.0,"Hi! Happy to help. Here's how to go about it:
+
+1. **Contact the merchant first** – Most refunds are handled directly by the store. Have your receipt or order number ready.
+2. **Check the refund policy** – Merchants often have time limits (e.g., 14 or 30 days).
+3. **Merchant won't cooperate?** You can dispute the transaction with us (a ""chargeback""). We'll need:
+   - The transaction date and amount
+   - Proof you tried to resolve it with the merchant (emails, receipts)
+
+You can start a dispute in the app under **Transactions → Select purchase → Report a problem**, or call us.
+
+Would you like help finding the transaction or starting a dispute?",3,5,3,"The core flow (contact merchant first, then dispute in the app) matches the reference, but the answer invents specifics not in the articles (14/30-day refund windows, required proof documents, 'chargeback' framing, 'or call us') and omits the key 120-day dispute deadline.",13.7,,0.4,0.2
+RAG + agents,There is a suspicious direct debit payment.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.9145225286483765,False,False,True,2,0.0,"Sorry to hear that — let's check it quickly [I don't recognise a direct debit]:
+
+1. Go to **Account > Direct debits** and look at the company name and the date the mandate was set up. Companies sometimes appear under a different name on statements.
+2. If you still don't recognise it and didn't authorise it, **cancel the direct debit in the app** and contact us.
+3. Under the direct debit guarantee, you can claim a refund of unauthorised payments.
+
+If it turns out to be a purchase you made but were charged incorrectly for, refunds are handled by the merchant first [Requesting a refund]. Would you like me to connect you with a human agent to cancel the mandate and start a refund claim?",5,5,4,"All steps (checking Account > Direct debits for company name and mandate date, cancelling in-app and contacting us, direct debit guarantee refund) are directly supported by the reference articles and the merchant-first refund note is accurate, though the answer omits the in-app dispute route (Someth",13.2,5.9,0.4,0.2
+LLM only (no RAG),There is a suspicious direct debit payment.,direct_debit_payment_not_recognised,direct_debit_payment_not_recognised,True,0.9145225286483765,False,False,False,2,0.0,"Sorry to hear that — let's sort it out quickly. Here's what to do:
+
+1. **Check the details** in your app under Transactions — sometimes the payee name looks unfamiliar but is legitimate (e.g., a parent company).
+2. **Don't recognize it?** You can dispute the direct debit directly in the app: select the transaction → *Report a problem* → *Unauthorized direct debit*. For SEPA direct debits, you can typically reclaim within 8 weeks (13 months if unauthorized).
+3. **Revoke the mandate** with the payee if it's a subscription you didn't sign up for.
+4. **Suspect fraud?** Let us know right away — we can block further debits and secure your account.
+
+Would you like me to walk you through the dispute steps, or connect you with a live agent?",3,5,4,"The answer correctly advises checking the payee name, cancelling/disputing the debit in the app and contacting support for a refund, but it invents unsupported specifics (the 'Report a problem → Unauthorized direct debit' menu path, the 8-week/13-month SEPA reclaim windows, revoking the mandate with",12.4,,0.5,0.3

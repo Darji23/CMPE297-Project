@@ -1,0 +1,51 @@
+text,true,pred,confidence
+My transfer is pending.,balance_not_updated_after_bank_transfer,pending_transfer,0.9961237031082655
+how many transactions can i make with a disposable card,get_disposable_virtual_card,disposable_card_limits,0.993312057340632
+I would like a temporary virtual card,get_disposable_virtual_card,getting_virtual_card,0.9862644636955534
+whats your exchange rate,exchange_charge,exchange_rate,0.9643224471149476
+I can't transfer money from my account.,declined_transfer,transfer_into_account,0.9554079587462985
+can I have a non virtual card?,order_physical_card,getting_virtual_card,0.9549030983465702
+What can I use a virtual disposable card for?,disposable_card_limits,get_disposable_virtual_card,0.9504552229999722
+how long dies it take for transfers to reflect on my balance,transfer_timing,balance_not_updated_after_bank_transfer,0.9004444927110177
+How many virtual cards do I get?,disposable_card_limits,getting_virtual_card,0.8914051772209021
+Am I able to exchange currencies?,fiat_currency_support,exchange_via_app,0.886520784355573
+Can I exchange currencies?,fiat_currency_support,exchange_via_app,0.8851272849158931
+The balance on my account wasn't updated after I made a depost.,balance_not_updated_after_cheque_or_cash_deposit,balance_not_updated_after_bank_transfer,0.8759470088355753
+I need a refund?,request_refund,Refund_not_showing_up,0.8709008833202168
+"I was double charged, and the second charge is showing as ""pending"". How long will it be before I get my money back once the second charge has been refunded?",pending_card_payment,transaction_charged_twice,0.8626504506045851
+Where do I find the exchange rate?,exchange_charge,exchange_rate,0.8620122323901747
+what is this charge on my account,direct_debit_payment_not_recognised,extra_charge_on_statement,0.8606791306535078
+I can't verify my identity.,unable_to_verify_identity,verify_my_identity,0.8428526929127351
+help me with my transfer,failed_transfer,declined_transfer,0.8398972167432686
+When will my transfer be available in my account.,balance_not_updated_after_bank_transfer,transfer_timing,0.8228495781806352
+Why was I unable to do a transfer?,declined_transfer,failed_transfer,0.8176132612844598
+What are the fees for top-ups?,top_up_by_bank_transfer_charge,top_up_by_card_charge,0.7977342621080625
+I did not get the right amount of money when I used a different country's currency.,wrong_exchange_rate_for_cash_withdrawal,wrong_amount_of_cash_received,0.7899078250361318
+May I receive a different card pin,change_pin,get_physical_card,0.7871920836972405
+What do i need to verify my id?,unable_to_verify_identity,verify_my_identity,0.7740274931815583
+When will I get my card?,card_arrival,card_delivery_estimate,0.7653414499538884
+How can I unlock the pin?,pin_blocked,get_physical_card,0.7608179808453805
+Why was my top-up unsuccessful?,top_up_failed,top_up_reverted,0.7602986919609671
+Can you explain the virtual cards limit?,disposable_card_limits,getting_virtual_card,0.758070056461987
+how can i top up?,topping_up_by_card,top_up_limits,0.7521236071786356
+Why did the disposable virtual card which I used to pay a gym subscription get denied?,virtual_card_not_working,get_disposable_virtual_card,0.7508222199539892
+My non-physical card will not work,virtual_card_not_working,card_not_working,0.7498411469096875
+What methods can I use to add money to my account?,transfer_into_account,supported_cards_and_currencies,0.7409833174166922
+My cash withdrawal was partly declined,wrong_amount_of_cash_received,declined_cash_withdrawal,0.739160127049648
+How do I top up my card?,transfer_into_account,topping_up_by_card,0.731415886538105
+I can't use my card.,card_not_working,card_acceptance,0.7260030682001253
+Do I need to verify my identity?,why_verify_identity,verify_my_identity,0.7174747094068559
+Where can I view my PIN?,pin_blocked,get_physical_card,0.7154060189447494
+Do I have to verify my identity?,why_verify_identity,verify_my_identity,0.7110301882218136
+How do I know if my top up was unsuccessful?,top_up_failed,top_up_reverted,0.7091859983967288
+how long do money transfers take?,transfer_not_received_by_recipient,balance_not_updated_after_bank_transfer,0.7026699162257131
+I have an unauthorized transaction on my statement,card_payment_not_recognised,extra_charge_on_statement,0.701067283351091
+How do I cancel my card? There are charges on my account that I didn't make.,cash_withdrawal_not_recognised,card_payment_not_recognised,0.6916821926937089
+Can I link another card to my account?,card_linking,getting_spare_card,0.689096983544159
+how do you determine your exchange rates because one of yours was off when i got cash,wrong_exchange_rate_for_cash_withdrawal,exchange_rate,0.6882427767464371
+The account transfer I was trying to do failed.,beneficiary_not_allowed,failed_transfer,0.685340432882505
+I made a withdrawal from my account but it has not posted?,pending_cash_withdrawal,cash_withdrawal_not_recognised,0.6837515542140179
+What can I use to verify my identify?,verify_my_identity,why_verify_identity,0.6827442401029227
+Why didn't the ATM give me my money?,declined_cash_withdrawal,wrong_amount_of_cash_received,0.6822013313868501
+I expected a higher exchange rate when I withdrew money. Can you tell me current exchange rates?,wrong_exchange_rate_for_cash_withdrawal,exchange_rate,0.6818748089171152
+I transferred some money but it is yet to arrive.,balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.6787841488323495

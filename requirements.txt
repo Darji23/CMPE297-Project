@@ -16,6 +16,7 @@ optuna>=3.6
 mlflow>=2.14
 tensorboard>=2.15
 streamlit>=1.40
+starlette>=0.40,<1   # streamlit 1.58 gzip middleware breaks on starlette>=1.8 (HTTP 500 on images); mlflow needs <1
 tabulate>=0.9
 # dev
 pytest>=8.0

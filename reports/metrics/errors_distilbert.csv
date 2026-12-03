@@ -1,0 +1,51 @@
+text,true,pred,confidence
+Am I able to exchange currencies?,fiat_currency_support,exchange_via_app,0.95063496
+Can I exchange currencies?,fiat_currency_support,exchange_via_app,0.94441676
+I would like a temporary virtual card,get_disposable_virtual_card,getting_virtual_card,0.9345046
+My card is just not working at this time.,virtual_card_not_working,card_not_working,0.9337853
+Can you tell me if my pop-up went through?,top_up_failed,pending_top_up,0.93375504
+When will my transfer be available in my account.,balance_not_updated_after_bank_transfer,transfer_timing,0.9331451
+What are the fees for top-ups?,top_up_by_bank_transfer_charge,top_up_by_card_charge,0.93158114
+"When I got cash, I'm pretty sure there was a glitch that overcharged me.",cash_withdrawal_charge,wrong_exchange_rate_for_cash_withdrawal,0.9287406
+What can I use a virtual disposable card for?,disposable_card_limits,get_disposable_virtual_card,0.92422277
+How do I reset my PIN?,pin_blocked,change_pin,0.9240687
+What countries can I travel to and have access to their currencies?,fiat_currency_support,country_support,0.9237386
+What other methods are there to verify my identity?,why_verify_identity,verify_my_identity,0.92124915
+Where do I find the exchange rate?,exchange_charge,exchange_rate,0.9208956
+How do I top up my card?,transfer_into_account,topping_up_by_card,0.9186044
+Can I get my card expedited?,card_delivery_estimate,card_arrival,0.9183362
+My transfer is pending.,balance_not_updated_after_bank_transfer,pending_transfer,0.91824126
+whats your exchange rate,exchange_charge,exchange_rate,0.9176593
+"I was double charged, and the second charge is showing as ""pending"". How long will it be before I get my money back once the second charge has been refunded?",pending_card_payment,transaction_charged_twice,0.91525716
+I won't verify my identity.,why_verify_identity,unable_to_verify_identity,0.91510606
+Do I really need to verify my identity?,why_verify_identity,verify_my_identity,0.9150788
+"My top-up showed as complete, but it's no longer there! What's going on here?",top_up_reverted,pending_top_up,0.9143167
+Do I need to verify my identity?,why_verify_identity,verify_my_identity,0.91384417
+How do I unblock my card using the app?,card_not_working,pin_blocked,0.91304994
+How can I create many temporary cards daily?,disposable_card_limits,getting_spare_card,0.9126229
+"My card's frozen, what can I do?",pin_blocked,card_not_working,0.91124874
+Will declined funds I tried to withdraw be returned to me?,wrong_amount_of_cash_received,declined_cash_withdrawal,0.91101414
+The app wouldn't accept my top up.,top_up_reverted,top_up_failed,0.9101611
+how many transactions can i make with a disposable card,get_disposable_virtual_card,disposable_card_limits,0.9094952
+im not sure what this charge is for,card_payment_fee_charged,direct_debit_payment_not_recognised,0.90906155
+Are there restrictions for my disposable card since it does not seem to be working?,virtual_card_not_working,disposable_card_limits,0.90802646
+Can I freeze my card right now?,compromised_card,lost_or_stolen_card,0.9075701
+WHAT CAN I DO AFTER THE CARD MISSING,activate_my_card,lost_or_stolen_card,0.90625703
+My non-physical card will not work,virtual_card_not_working,card_not_working,0.90139604
+"I would like to know why my payment is still pending, can you help?",pending_transfer,pending_card_payment,0.8968274
+Where should my card work?,card_acceptance,card_not_working,0.89545286
+I made an out of country transfer and it hasn't went through yet.,balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,0.8935849
+Where can I view my PIN?,pin_blocked,get_physical_card,0.8923065
+"I am traveling to Germany, Will I be able to use my card there?",card_acceptance,country_support,0.8918356
+I do not have what is required to prove my identity,unable_to_verify_identity,why_verify_identity,0.88843614
+Will a transfer incur a fee?,top_up_by_bank_transfer_charge,transfer_fee_charged,0.8881835
+how long dies it take for transfers to reflect on my balance,transfer_timing,balance_not_updated_after_bank_transfer,0.8878822
+Do I have to verify my identity?,why_verify_identity,verify_my_identity,0.8878701
+Why was my account deducted from a seller when I didn't approve of it?,direct_debit_payment_not_recognised,reverted_card_payment?,0.8841435
+When I try and to buy something using my card it keeps getting declined.,declined_transfer,declined_card_payment,0.8835924
+Do I have to do the identity check?,why_verify_identity,verify_my_identity,0.8828176
+Why did I not get my cash back after I withdrew?,wrong_amount_of_cash_received,declined_cash_withdrawal,0.87583196
+How long does a card delivery take?,card_arrival,card_delivery_estimate,0.875535
+What do I do with my card PIN?,get_physical_card,pin_blocked,0.87433654
+On my last transaction it seem that my top-up was not successful.,top_up_reverted,top_up_failed,0.873624
+Can you freeze my account? I just saw there are transactions on my account that I don't recognize. How can I fix this?,card_payment_not_recognised,compromised_card,0.87274194

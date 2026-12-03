@@ -1,6 +1,6 @@
 """SupportPilot – Streamlit demo app.
 
-Run locally:   streamlit run app/streamlit_app.py
+Run locally:   python -m streamlit run app/streamlit_app.py
 Deploy free:   Streamlit Community Cloud (main file: app/streamlit_app.py) or a
                Hugging Face Space. Put FIREWORKS_API_KEY in the app's secrets.
 """

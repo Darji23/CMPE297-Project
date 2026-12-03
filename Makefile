@@ -55,7 +55,7 @@ gate: ## quality gate (same as CI)
 pipeline: data baseline train zeroshot evaluate rag-eval simulate monitor gate ## full pipeline
 
 app: ## run the Streamlit demo
-	streamlit run app/streamlit_app.py
+	$(PY) -m streamlit run app/streamlit_app.py
 
 mlflow: ## MLflow UI on http://localhost:5000
 	mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000

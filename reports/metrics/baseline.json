@@ -1,0 +1,50 @@
+{
+  "model": "baseline",
+  "train_rows": 16444,
+  "val": {
+    "accuracy": 0.885,
+    "macro_f1": 0.88282494598023,
+    "weighted_f1": 0.8841235210440239,
+    "macro_precision": 0.8919567192822189,
+    "macro_recall": 0.8836804326129242,
+    "top3_accuracy": 0.965,
+    "ece": 0.11291452003400937,
+    "log_loss": 0.5292604174894286,
+    "mean_confidence": 0.7720854799659906,
+    "n": 1000
+  },
+  "test": {
+    "accuracy": 0.8918480025982461,
+    "macro_f1": 0.8918452708067194,
+    "weighted_f1": 0.8918357848175115,
+    "macro_precision": 0.8965174851599834,
+    "macro_recall": 0.8918498168498169,
+    "top3_accuracy": 0.9671971419291978,
+    "ece": 0.1195191771243364,
+    "log_loss": 0.499066960336982,
+    "mean_confidence": 0.7723288254739097,
+    "n": 3079
+  },
+  "learning_curve": [
+    {
+      "fraction": 0.1,
+      "n_train": 899,
+      "val_macro_f1": 0.6509153115820479
+    },
+    {
+      "fraction": 0.25,
+      "n_train": 2248,
+      "val_macro_f1": 0.7810800744633143
+    },
+    {
+      "fraction": 0.5,
+      "n_train": 4496,
+      "val_macro_f1": 0.8575027618405959
+    },
+    {
+      "fraction": 1.0,
+      "n_train": 8992,
+      "val_macro_f1": 0.8864698930831407
+    }
+  ]
+}

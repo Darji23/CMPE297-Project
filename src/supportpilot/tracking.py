@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import re
 from pathlib import Path
 
 from supportpilot.config import ROOT
@@ -64,11 +65,25 @@ def run(name: str, cfg: dict | None = None, tags: dict | None = None, enabled: b
         yield mlflow
 
 
+_INVALID = re.compile(r"[^A-Za-z0-9_\-. :/]")
+
+
+def metric_name(key: str) -> str:
+    """MLflow only allows alphanumerics, _ - . space : / in metric names,
+    e.g. 'agent.LLM only (no RAG).n' -> 'agent.LLM_only_no_RAG.n'."""
+    key = _INVALID.sub("", key.replace(" + ", "_plus_"))
+    return re.sub(r"\s+", "_", key.strip())
+
+
 def log_metrics(mlflow, metrics: dict, prefix: str = "") -> None:
     if mlflow is None:
         return
-    flat = {f"{prefix}{k}": float(v) for k, v in _flatten(metrics).items() if isinstance(v, (int, float))}
-    mlflow.log_metrics(flat)
+    flat = {metric_name(f"{prefix}{k}"): float(v) for k, v in _flatten(metrics).items()
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v}  # skip NaN
+    try:
+        mlflow.log_metrics(flat)
+    except Exception as e:  # tracking must never crash a pipeline stage
+        print(f"[tracking] MLflow metric logging failed: {e}")
 
 
 def log_artifacts(mlflow, path: str | Path, artifact_path: str | None = None) -> None:

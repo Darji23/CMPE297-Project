@@ -99,8 +99,9 @@ The easiest path is to run **the whole notebook in Colab** with a T4 GPU and you
 
 ### 4.3 Demo app
 ```bash
-streamlit run app/streamlit_app.py
+python -m streamlit run app/streamlit_app.py
 ```
+(`python -m` makes sure the venv's Streamlit is used, not a globally installed one.)
 To deploy it free on **Streamlit Community Cloud** (share.streamlit.io):
 1. Choose New app, select this repo, and set the main file to `app/streamlit_app.py`.
 2. Under Advanced settings ▸ Secrets, add `FIREWORKS_API_KEY = "..."`.

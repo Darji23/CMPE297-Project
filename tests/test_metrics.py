@@ -28,3 +28,23 @@ def test_psi_detects_shift():
     ref = rng.normal(10, 2, 2000)
     assert psi(ref, rng.normal(10, 2, 2000)) < 0.05
     assert psi(ref, rng.normal(14, 2, 2000)) > 0.2
+
+
+def test_mlflow_metric_names_are_sanitised(tmp_path, monkeypatch):
+    import pytest
+
+    from supportpilot import tracking
+
+    assert tracking.metric_name("agent.LLM only (no RAG).n") == "agent.LLM_only_no_RAG.n"
+    assert tracking.metric_name("agent.RAG + agents.faithfulness") == "agent.RAG_plus_agents.faithfulness"
+    mlflow = pytest.importorskip("mlflow")
+    monkeypatch.setenv("MLFLOW_TRACKING_URI", f"sqlite:///{tmp_path / 'm.db'}")
+    monkeypatch.delenv("SUPPORTPILOT_DISABLE_MLFLOW", raising=False)
+    summary = {"LLM only (no RAG)": {"n": 60, "faithfulness": 2.9, "bad": float("nan")},
+               "RAG + agents": {"n": 60, "faithfulness": 4.4}}
+    with tracking.run("test", None) as mlf:
+        tracking.log_metrics(mlf, summary, prefix="agent.")
+        run_id = mlf.active_run().info.run_id
+    logged = mlflow.get_run(run_id).data.metrics
+    assert logged["agent.LLM_only_no_RAG.faithfulness"] == 2.9
+    assert "agent.RAG_plus_agents.n" in logged

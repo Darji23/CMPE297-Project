@@ -1,0 +1,57 @@
+{
+  "classifier_backend": "distilbert",
+  "retrieval": {
+    "semantic only": {
+      "hit@3": 0.839,
+      "mrr": 0.7395833333333333
+    },
+    "intent-boosted": {
+      "hit@3": 0.965,
+      "mrr": 0.9428666666666667
+    }
+  },
+  "agent": {
+    "LLM only (no RAG)": {
+      "n": 60,
+      "faithfulness": 2.3666666666666667,
+      "relevance": 4.183333333333334,
+      "completeness": 3.05,
+      "faithful_rate": 0.05,
+      "escalation_rate": 0.5833333333333334,
+      "regeneration_rate": 0.0,
+      "intent_accuracy": 0.95,
+      "llm_calls_per_query": 2.0,
+      "cost_usd_per_query": 0.0,
+      "mean_latency_ms": 14.243333333333336
+    },
+    "RAG + agents": {
+      "n": 60,
+      "faithfulness": 4.983333333333333,
+      "relevance": 4.933333333333334,
+      "completeness": 4.566666666666666,
+      "faithful_rate": 1.0,
+      "escalation_rate": 0.016666666666666666,
+      "regeneration_rate": 0.0,
+      "intent_accuracy": 0.95,
+      "llm_calls_per_query": 2.0,
+      "cost_usd_per_query": 0.0,
+      "mean_latency_ms": 20.585000000000004
+    }
+  },
+  "llm_usage": {
+    "calls": 240,
+    "cached": 240,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0.0,
+    "by_model": {
+      "accounts/fireworks/models/glm-5p3-flash": 120,
+      "accounts/fireworks/models/minimax-m3p1-flash": 120
+    }
+  },
+  "llm_models": {
+    "responder": "accounts/fireworks/models/glm-5p3-flash",
+    "judge": "accounts/fireworks/models/minimax-m3p1-flash",
+    "vision": "accounts/fireworks/models/glm-5p3-flash"
+  }
+}

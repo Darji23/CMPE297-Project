@@ -1,0 +1,18 @@
+{
+  "reference": "distilbert_test.csv",
+  "n_reference": 3079,
+  "n_production": 300,
+  "confidence_ks_stat": 0.1750276063657032,
+  "confidence_ks_pvalue": 8.548892140872423e-08,
+  "query_length_psi": 0.042304286096596436,
+  "intent_js_distance": 0.2572420342847884,
+  "low_confidence_rate_reference": 0.019162065605716143,
+  "low_confidence_rate_production": 0.12,
+  "escalation_rate_production": 0.12,
+  "live_judge_faithfulness": null,
+  "alerts": [
+    "confidence distribution drifted (KS p<0.01) \u2013 possible new/unknown intents",
+    "low-confidence rate more than doubled vs reference \u2013 consider active-learning relabelling"
+  ],
+  "recommendation": "retrain: label the low-confidence production queries and add them to the training data"
+}

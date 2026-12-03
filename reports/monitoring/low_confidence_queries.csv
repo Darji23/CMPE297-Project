@@ -1,0 +1,37 @@
+text,pred,confidence
+can I open a joint business account,age_limit,0.18670889735221863
+can I open a joint business account,age_limit,0.18670889735221863
+what is the virtual card,getting_virtual_card,0.388634592294693
+can I get a mortgage with you,receiving_money,0.23308928310871124
+how do I apply for a credit card with cashback,supported_cards_and_currencies,0.3131425678730011
+how do I apply for a credit card with cashback,supported_cards_and_currencies,0.3131425678730011
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+I want to go back on what I did this morning,cancel_transfer,0.24545468389987946
+tell me a joke,get_disposable_virtual_card,0.15310825407505035
+can I get a mortgage with you,receiving_money,0.23308928310871124
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+can I get a mortgage with you,receiving_money,0.23308928310871124
+can I get a mortgage with you,receiving_money,0.23308928310871124
+what is the interest rate on savings,exchange_rate,0.39492177963256836
+how do I apply for a credit card with cashback,supported_cards_and_currencies,0.3131425678730011
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+can I open a joint business account,age_limit,0.18670889735221863
+can I get a mortgage with you,receiving_money,0.23308928310871124
+can I get a mortgage with you,receiving_money,0.23308928310871124
+what is the interest rate on savings,exchange_rate,0.39492177963256836
+did not receive correct cash upon withdrawal,wrong_amount_of_cash_received,0.21556715667247772
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+what is the interest rate on savings,exchange_rate,0.39492177963256836
+tell me a joke,get_disposable_virtual_card,0.15310825407505035
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+tell me a joke,get_disposable_virtual_card,0.15310825407505035
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+how do I apply for a credit card with cashback,supported_cards_and_currencies,0.3131425678730011
+how do I apply for a credit card with cashback,supported_cards_and_currencies,0.3131425678730011
+what is the interest rate on savings,exchange_rate,0.39492177963256836
+what is the interest rate on savings,exchange_rate,0.39492177963256836
+can I open a joint business account,age_limit,0.18670889735221863
+what's the weather tomorrow,card_delivery_estimate,0.3425286114215851
+how do I apply for a credit card with cashback,supported_cards_and_currencies,0.3131425678730011

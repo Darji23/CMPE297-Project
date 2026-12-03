@@ -117,11 +117,11 @@ def run(cfg: dict, llm: LLMClient | None = None, skip_llm: bool = False) -> dict
         viz.ablation_bars(abl, "faithfulness", "Ablation: answer faithfulness with vs. without RAG",
                           figs / "rag_ablation_faithfulness.png")
 
+    tracking.save_json(results, reports / "metrics" / "rag_eval.json")  # save before tracking: never lose a paid run
     with tracking.run("rag_eval", cfg, tags={"stage": "rag_eval"}) as mlf:
         tracking.log_metrics(mlf, results.get("agent", {}), prefix="agent.")
         tracking.log_metrics(mlf, ret_summary, prefix="retrieval.")
         tracking.log_artifacts(mlf, figs, "figures")
-    tracking.save_json(results, reports / "metrics" / "rag_eval.json")
     import matplotlib.pyplot as plt
 
     plt.close("all")
