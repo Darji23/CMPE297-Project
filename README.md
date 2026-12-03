@@ -13,14 +13,9 @@ It also accepts screenshots (multimodal). The full MLOps lifecycle runs on free 
 
 | Deliverable | Link |
 |---|---|
-| 🚀 Live demo app | `<STREAMLIT_APP_URL>` |
-| ⚡ Production inference API (AWS Lambda) | `<LAMBDA_FUNCTION_URL>` |
-| 📓 Colab notebook (executed, with outputs) | [notebooks/SupportPilot_End2End.ipynb](notebooks/SupportPilot_End2End.ipynb) |
 | 🎬 15-min presentation video | `<VIDEO_LINK>` (also in [presentation/](presentation/)) |
 | 📊 Slide deck | [presentation/](presentation/) |
 | 📝 Report | [docs/report/REPORT.md](docs/report/REPORT.md) |
-| 🧭 Scoping/design · data card · model card | [docs/](docs/) |
-| ✅ MLOps artefact checklist (book chapter mapping) | [docs/mlops_checklist.md](docs/mlops_checklist.md) |
 
 ---
 
@@ -45,18 +40,45 @@ Details: [docs/architecture.md](docs/architecture.md)
 
 ## 3. Results
 
-> Filled in after the final run, from `reports/metrics/`.
+All numbers come from `reports/metrics/`. Classifier results are on the held-out Banking77 test set (3,079 queries after de-duplication).
 
-| Model (test set, n = 3,080) | Accuracy | Macro-F1 | Top-3 | ECE |
+**Intent classification**
+
+| Model | Accuracy | Macro-F1 | Top-3 acc. | ECE ↓ |
 |---|---|---|---|---|
-| TF-IDF + LR | | | | |
-| Zero-shot LLM (n = 300) | | | | – |
-| DistilBERT fine-tuned | | | | |
+| TF-IDF + LR (no augmentation) | 0.890 | 0.890 | 0.968 | 0.172 |
+| TF-IDF + LR | 0.892 | 0.892 | 0.967 | 0.120 |
+| Zero-shot LLM, GLM-5.3-Flash (n = 300) | 0.810 | 0.760 | – | – |
+| DistilBERT (no augmentation) | 0.923 | 0.923 | 0.980 | 0.098 |
+| **DistilBERT fine-tuned** | **0.932** | **0.932** | **0.982** | **0.063** |
 
-| Agent variant (n = 60) | Faithfulness | Relevance | Escalation rate |
-|---|---|---|---|
-| LLM only (no RAG) | | | |
-| RAG + agents | | | |
+- Fine-tuning beats the TF-IDF baseline by **+4.1 macro-F1 points** and zero-shot prompting by **+17 points**.
+- EDA augmentation helps both model families. For DistilBERT it adds +0.9 macro-F1 and lowers ECE from 0.098 to 0.063, so its confidence is better calibrated.
+- The Optuna sweep (8 trials) picked a learning rate of 6.8e-5, batch size 16, weight decay 0.03 and label smoothing 0.10.
+
+**Retrieval (RAG)**
+
+| Retriever | Hit@3 | MRR |
+|---|---|---|
+| Semantic only (MiniLM) | 0.839 | 0.740 |
+| **Intent-boosted** | **0.965** | **0.943** |
+
+**End-to-end agent, LLM-as-a-judge** (60 test queries; judge: MiniMax-M3.1-Flash; scores 1–5)
+
+| Variant | Faithfulness | Relevance | Completeness | Faithful-answer rate (≥ 4) | Escalation rate |
+|---|---|---|---|---|---|
+| LLM only (no RAG) | 2.37 | 4.18 | 3.05 | 5 % | 58 % |
+| **RAG + agents** | **4.98** | **4.93** | **4.57** | **100 %** | **2 %** |
+
+Without retrieval the LLM gives relevant-sounding answers but invents fees and timelines (faithfulness 2.37). Grounding it in the help-centre articles raises faithfulness to 4.98. Intent accuracy inside the agent pipeline was 95 %.
+
+**Monitoring.** We replayed 300 simulated production requests, 20 % of them out-of-domain. The drift report correctly raised two alerts:
+- confidence drift (KS p < 0.01)
+- the low-confidence rate rising from 1.9 % to 12 %
+
+The low-confidence queries are exported for relabelling.
+
+**Cost.** All LLM calls together cost **$0.09** of Fireworks credits (zero-shot: $0.04). Cached re-runs cost $0.
 
 All figures are in [reports/figures/](reports/figures/). Dashboards: `make tensorboard`, `make mlflow`, and the app's *Model metrics* tab.
 
@@ -64,7 +86,7 @@ All figures are in [reports/figures/](reports/figures/). Dashboards: `make tenso
 
 ## 4. How to run it (step by step)
 
-**Cost:** under $1 of Fireworks credits for all LLM calls (zero-shot ≈ $0.10, agent evaluation ≈ $0.25, demo pennies); everything else uses free tiers. Spending is metered per call and capped by `llm.budget_usd` (default $3) in [configs/config.yaml](configs/config.yaml); `python -m supportpilot llm-check` shows the total so far. The only AWS item that can cost money is ECR image storage beyond 500 MB (about $0.10/month); `aws/teardown.sh` deletes everything.
+**Cost:** about $0.09 of Fireworks credits for all LLM calls in our full run (zero-shot ≈ $0.04); everything else uses free tiers. Spending is metered per call and capped by `llm.budget_usd` (default $3) in [configs/config.yaml](configs/config.yaml); `python -m supportpilot llm-check` shows the total so far. The only AWS item that can cost money is ECR image storage beyond 500 MB (about $0.10/month); `aws/teardown.sh` deletes everything.
 
 ### 4.0 Prerequisites
 - Python 3.10–3.13, git
