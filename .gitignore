@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Large / regenerable artefacts
+data/raw/
+models/*
+!models/baseline/
+models/baseline/*
+!models/baseline/tfidf_logreg.joblib
+mlruns/
+mlartifacts/
+.cache/
+logs/
+ci_reports/
+ci_models/
+reports/tensorboard/*/events.out.tfevents.*.tmp
+
+# OS
+.DS_Store

@@ -1,0 +1,543 @@
+# SupportPilot Demo Bank – help-centre knowledge base (FICTIONAL bank, created for a class project).
+# One article per Banking77 intent. All fees, limits and timelines are invented for the demo.
+# Paragraphs separated by a blank line become separate retrieval chunks.
+bank: SupportPilot Demo Bank
+articles:
+  - intent: activate_my_card
+    title: Activating your new card
+    body: |
+      Open the app, go to Cards, select the new card and tap "Activate". Enter the 6-digit code printed on the letter that came with the card. Activation is instant.
+
+      If the Activate button is missing, update the app to the latest version. Your first chip-and-PIN payment or ATM withdrawal also activates the card automatically.
+
+  - intent: age_limit
+    title: Minimum age to open an account
+    body: |
+      You must be at least 18 years old to open a personal account. Customers aged 13 to 17 can have a linked Junior account set up by a parent or guardian.
+
+      We ask for your date of birth during sign-up and check it against your identity document.
+
+  - intent: apple_pay_or_google_pay
+    title: Using Apple Pay and Google Pay
+    body: |
+      Our cards support both Apple Pay and Google Pay. In the app go to Cards, choose a card and tap "Add to Apple Wallet" or "Add to Google Pay", then follow the on-screen steps.
+
+      If adding the card fails, check that your phone has a screen lock set up and that the card is active and not frozen. Virtual and physical cards can both be added.
+
+  - intent: atm_support
+    title: Which ATMs can I use
+    body: |
+      You can withdraw cash at any ATM that shows the Visa or Mastercard logo, worldwide. The ATM operator may charge its own fee, which is always shown on the ATM screen before you confirm.
+
+      Our own withdrawal fees are listed in the "Cash withdrawal fees" article.
+
+  - intent: automatic_top_up
+    title: Setting up Auto Top-up
+    body: |
+      Auto Top-up adds money from a linked debit card whenever your balance drops below an amount you choose. Go to Account > Top up > Auto Top-up, choose the threshold and the top-up amount, and save.
+
+      You can pause or change Auto Top-up at any time from the same screen. Card top-up fees still apply to automatic top-ups.
+
+  - intent: balance_not_updated_after_bank_transfer
+    title: Bank transfer received but balance not updated
+    body: |
+      Incoming bank transfers usually appear within 2 hours on working days, but can take up to 1 working day if sent from abroad or outside banking hours.
+
+      If more than 1 working day has passed, ask the sender for the payment reference and confirm they used your correct account number and sort code shown under Account > Details. Then contact us in chat with the reference.
+
+  - intent: balance_not_updated_after_cheque_or_cash_deposit
+    title: Cash or cheque deposit not showing
+    body: |
+      Cash deposited at a partner Post Office location shows within 1 hour. Cheques take up to 3 working days to clear before the money is available.
+
+      If your deposit is missing after these times, keep your receipt and send a photo of it to us in the app chat so we can trace the deposit.
+
+  - intent: beneficiary_not_allowed
+    title: Why I can't add a beneficiary
+    body: |
+      Adding a payee can fail if the account details are incorrect, if the recipient's bank does not accept transfers from us, or if our security system has blocked the payee to protect you.
+
+      Double-check the name, account number and sort code or IBAN. If it is still blocked, contact us in chat; for security reasons we may ask a few questions before allowing the payee.
+
+  - intent: cancel_transfer
+    title: Cancelling a transfer
+    body: |
+      You can cancel a transfer only while it is still "Pending". Open the transaction in the app and tap "Cancel transfer". The money returns to your balance immediately.
+
+      Completed transfers cannot be cancelled. In that case contact the recipient to ask for the money back, or contact us if you believe the transfer was sent by mistake.
+
+  - intent: card_about_to_expire
+    title: My card is about to expire
+    body: |
+      We send a replacement card automatically about 4 weeks before your card expires, to your registered address, free of charge.
+
+      If your card expires in less than 2 weeks and no new card has arrived, check your address under Profile and order a replacement from Cards > Replace card.
+
+  - intent: card_acceptance
+    title: Where my card is accepted
+    body: |
+      Your card works anywhere Visa or Mastercard (depending on your card type) is accepted, online and in shops, in over 200 countries.
+
+      Some merchants such as car-rental companies and petrol stations may not accept prepaid-style or virtual cards for deposits.
+
+  - intent: card_arrival
+    title: My card has not arrived
+    body: |
+      Standard delivery takes 3 to 5 working days, express delivery 1 to 2 working days. You can track the delivery status in Cards > Track delivery.
+
+      If your card has not arrived 8 working days after ordering, mark it as not received in the app. We will cancel it and send a replacement free of charge.
+
+  - intent: card_delivery_estimate
+    title: Card delivery times
+    body: |
+      Standard delivery: 3 to 5 working days, free. Express delivery: 1 to 2 working days for a fee of 5 USD. International addresses: up to 15 working days.
+
+      The estimated arrival date is shown in the app after you order your card.
+
+  - intent: card_linking
+    title: Linking a card that is already in my hands
+    body: |
+      If you received a card that is not yet visible in your app, go to Cards > Link a card and enter the last 4 digits and the expiry date printed on it.
+
+      Cards can only be linked to the account they were issued for.
+
+  - intent: card_not_working
+    title: My card is not working
+    body: |
+      First check in the app that the card is active, not frozen, and not expired, and that you have enough balance. Also check the card's security settings: online, contactless, magnetic stripe and ATM payments can each be switched off.
+
+      If everything looks fine but payments still fail, try a different terminal. If the chip is damaged, order a free replacement from Cards > Replace card.
+
+  - intent: card_payment_fee_charged
+    title: Fee charged on a card payment
+    body: |
+      Card payments in your account currency are free. Payments in another currency are free up to 1,000 USD per month; above that a 0.5% fair-usage fee applies.
+
+      Some merchants add their own surcharge, which is outside our control. Tap the transaction to see a breakdown of any fee we charged.
+
+  - intent: card_payment_not_recognised
+    title: I don't recognise a card payment
+    body: |
+      Merchant names on statements can differ from shop names. Tap the transaction to see the merchant details, location and date.
+
+      If you still don't recognise it, freeze your card immediately from the Cards screen and report the payment in the app with "I don't recognise this". We will investigate and send you a new card.
+
+  - intent: card_payment_wrong_exchange_rate
+    title: Wrong exchange rate on a card payment
+    body: |
+      Card payments in foreign currencies use the card network's rate at the moment the payment is settled, which can differ slightly from the rate when you paid.
+
+      If the merchant converted the amount themselves (dynamic currency conversion), their rate is usually worse. Always choose to pay in the local currency. If the difference looks too large, contact us with the transaction details.
+
+  - intent: card_swallowed
+    title: An ATM kept my card
+    body: |
+      If an ATM retained your card, freeze it immediately in the app under Cards. For your security we cannot get the card back from the ATM.
+
+      Order a replacement from Cards > Replace card; the replacement is free when an ATM kept your card.
+
+  - intent: cash_withdrawal_charge
+    title: Cash withdrawal fees
+    body: |
+      Withdrawals are free up to 200 USD per month. After that we charge 2% of the amount withdrawn, with a minimum of 1 USD.
+
+      The ATM owner may add a separate fee shown on the ATM screen. You can check how much of your free allowance is left under Account > Plan.
+
+  - intent: cash_withdrawal_not_recognised
+    title: I don't recognise a cash withdrawal
+    body: |
+      If you see a withdrawal you did not make, freeze your card in the app right away and report it with "I don't recognise this" on the transaction.
+
+      Our team will investigate, may ask a few questions about where your card was, and will issue a new card. Never share your PIN with anyone.
+
+  - intent: change_pin
+    title: Changing your PIN
+    body: |
+      You can view your PIN in the app under Cards > Show PIN. To change it, use any ATM that supports PIN change and select "PIN services".
+
+      Choose a PIN that is hard to guess and never share it with anyone, including our staff.
+
+  - intent: compromised_card
+    title: I think my card details were stolen
+    body: |
+      Freeze your card in the app immediately, then go to Cards > Report card > Compromised. This cancels the card and orders a free replacement with a new number.
+
+      Review recent transactions and report any you don't recognise. Your money is protected when you report fraud promptly.
+
+  - intent: contactless_not_working
+    title: Contactless is not working
+    body: |
+      For security, the first payment with a new card must be made with chip and PIN before contactless works. Also check that contactless is enabled in Cards > Security.
+
+      Single contactless payments are limited (for example 100 USD), and after several contactless payments in a row the terminal may ask for your PIN.
+
+  - intent: country_support
+    title: Supported countries
+    body: |
+      You can open an account if you live in the United States, the United Kingdom, or a country of the European Economic Area, and have a valid ID from a supported country.
+
+      You can use your card while travelling almost anywhere in the world, except in sanctioned countries.
+
+  - intent: declined_card_payment
+    title: Why was my card payment declined
+    body: |
+      Common reasons: insufficient balance, a frozen card, the payment type is disabled in Cards > Security (for example online payments), a wrong PIN, or the merchant is in a blocked category.
+
+      The app usually shows the reason on the declined transaction. If none of these apply, try again in a few minutes or contact us in chat.
+
+  - intent: declined_cash_withdrawal
+    title: Why was my cash withdrawal declined
+    body: |
+      A withdrawal can be declined because of insufficient balance, a wrong PIN, the ATM withdrawals setting being switched off, a daily limit of 1,000 USD being reached, or the ATM not supporting our cards.
+
+      Check the declined transaction in the app for the reason, then try again or use another ATM.
+
+  - intent: declined_transfer
+    title: Why was my transfer declined
+    body: |
+      Transfers can be declined if your balance is too low, if the recipient's details are wrong, if the transfer exceeds your limits, or if our security checks need more information.
+
+      Open the declined transfer in the app to see the reason. If we need more information, you will see a request in the app chat.
+
+  - intent: direct_debit_payment_not_recognised
+    title: I don't recognise a direct debit
+    body: |
+      Check Account > Direct debits for the company name and the date the mandate was set up. Companies sometimes use a different name on bank statements.
+
+      If you did not authorise it, cancel the direct debit in the app and contact us; under the direct debit guarantee you can claim a refund of unauthorised payments.
+
+  - intent: disposable_card_limits
+    title: Disposable virtual card limits
+    body: |
+      Disposable virtual cards are regenerated with new details after each online payment. You can create up to 20 disposable cards per day.
+
+      Disposable cards cannot be used for recurring payments, subscriptions or cash withdrawals.
+
+  - intent: edit_personal_details
+    title: Changing your personal details
+    body: |
+      Update your address, phone number or email in the app under Profile > Personal details.
+
+      Changes to your legal name or date of birth require a photo of an official document showing the new details; we review these within 1 working day.
+
+  - intent: exchange_charge
+    title: Currency exchange fees
+    body: |
+      Exchanging money in the app is free up to 1,000 USD per month on working days. Above that, or on weekends when markets are closed, a 0.5% fee applies.
+
+      The fee, if any, is always shown before you confirm an exchange.
+
+  - intent: exchange_rate
+    title: Which exchange rate do you use
+    body: |
+      We use the real-time interbank exchange rate on working days. On weekends we add a small mark-up to protect against rate changes while markets are closed.
+
+      You can see the current rate in the app under Exchange before you confirm.
+
+  - intent: exchange_via_app
+    title: Exchanging currencies in the app
+    body: |
+      Go to Exchange, choose the currencies and the amount, review the rate and tap "Exchange". The money moves to your currency balance instantly.
+
+      You can hold and exchange more than 25 currencies; see "Supported currencies" for the list.
+
+  - intent: extra_charge_on_statement
+    title: Unexpected extra charge on my statement
+    body: |
+      Extra charges can be monthly plan fees, foreign-currency fees, ATM withdrawal fees beyond your free allowance, or a hotel or rental pre-authorisation.
+
+      Tap the charge in the app to see what it is. If it still looks wrong, contact us in chat with the date and amount.
+
+  - intent: failed_transfer
+    title: My transfer failed
+    body: |
+      A transfer can fail if the recipient's bank rejected it (for example because of a closed account or wrong details). The money is returned to your balance, usually within 2 working days.
+
+      Check the recipient's details, then try again. If the money has not returned after 5 working days, contact us.
+
+  - intent: fiat_currency_support
+    title: Which currencies can I hold
+    body: |
+      You can hold more than 25 traditional (fiat) currencies including USD, EUR, GBP, CAD, AUD, JPY, CHF and INR in your account.
+
+      We do not support cryptocurrencies.
+
+  - intent: get_disposable_virtual_card
+    title: Getting a disposable virtual card
+    body: |
+      Go to Cards > Add card > Disposable virtual card. It appears instantly and its details change automatically after each payment, which protects you on unfamiliar websites.
+
+      Disposable cards are available on all plans.
+
+  - intent: get_physical_card
+    title: Getting a physical card
+    body: |
+      Order a physical card from Cards > Order physical card. Your first physical card is free; delivery details are in "Card delivery times".
+
+      You will need to activate the card when it arrives.
+
+  - intent: getting_spare_card
+    title: Ordering an additional card
+    body: |
+      You can have up to 3 physical cards linked to the same account, for example a spare card for travel. Order one from Cards > Order another card.
+
+      Additional physical cards cost 6 USD each, plus delivery if you choose express.
+
+  - intent: getting_virtual_card
+    title: Getting a virtual card
+    body: |
+      Create a virtual card in Cards > Add card > Virtual card. It is ready immediately for online payments and can be added to Apple Pay or Google Pay.
+
+      Virtual cards are free and you can have up to 5 at the same time.
+
+  - intent: lost_or_stolen_card
+    title: Lost or stolen card
+    body: |
+      Freeze your card in the app straight away under Cards. If you find it later, you can unfreeze it.
+
+      If it's definitely lost or stolen, go to Cards > Report card > Lost or stolen. The card is cancelled and a replacement is sent for free. Report any transactions you don't recognise.
+
+  - intent: lost_or_stolen_phone
+    title: Lost or stolen phone
+    body: |
+      Log in from another device at our web app and freeze your cards, or contact us using the "Lost phone" form on our website so we can lock your account.
+
+      When you have a new phone, log in again; you will need to verify your identity with a selfie before you can use the account.
+
+  - intent: order_physical_card
+    title: Ordering a physical card
+    body: |
+      Go to Cards > Order physical card, confirm your delivery address and choose standard (free) or express delivery.
+
+      If your address is wrong, update it in Profile before ordering.
+
+  - intent: passcode_forgotten
+    title: I forgot my app passcode
+    body: |
+      On the login screen tap "Forgot passcode". We will send a link to your registered email and ask you to take a selfie to confirm it's you.
+
+      After verification you can set a new 6-digit passcode.
+
+  - intent: pending_card_payment
+    title: Card payment is pending
+    body: |
+      Card payments show as pending until the merchant confirms them, which usually takes 1 to 3 working days. The money is reserved but not yet sent.
+
+      If a payment stays pending for more than 7 days, it is normally released back to your balance automatically.
+
+  - intent: pending_cash_withdrawal
+    title: Cash withdrawal is pending
+    body: |
+      ATM withdrawals can show as pending for up to 2 working days while the ATM operator confirms the transaction.
+
+      If you did not receive the cash and the withdrawal stays pending, see "Wrong amount of cash received" and contact us.
+
+  - intent: pending_top_up
+    title: Top-up is pending
+    body: |
+      Card top-ups are usually instant but can be pending for a few minutes while your card issuer authorises the payment. Bank-transfer top-ups take up to 1 working day.
+
+      If a top-up stays pending for more than 1 working day, contact us with the top-up date and amount.
+
+  - intent: pending_transfer
+    title: Transfer is pending
+    body: |
+      Transfers to other banks are pending while being processed; domestic transfers usually complete within 1 working day and international transfers within 3 working days.
+
+      Transfers can take longer if we need to run additional security checks. You can cancel a pending transfer in the app.
+
+  - intent: pin_blocked
+    title: My PIN is blocked
+    body: |
+      Your PIN is blocked after 3 wrong attempts. To unblock it, check the correct PIN in the app (Cards > Show PIN), then go to Cards > Unblock PIN.
+
+      Some ATMs also require you to use "PIN services" at an ATM after unblocking in the app.
+
+  - intent: receiving_money
+    title: Receiving money into my account
+    body: |
+      Share the account details from Account > Details with the sender. You can receive domestic transfers in USD and international transfers in many currencies.
+
+      Money from other customers of our bank arrives instantly.
+
+  - intent: Refund_not_showing_up
+    title: My refund is not showing
+    body: |
+      Merchants can take up to 5 working days to send a refund after they approve it, and it can show as pending for a few more days.
+
+      If the merchant confirmed the refund more than 15 days ago and you still don't see it, ask them for the refund reference (ARN) and contact us with it.
+
+  - intent: request_refund
+    title: Requesting a refund
+    body: |
+      Refunds for purchases are handled by the merchant, so contact them first.
+
+      If the merchant doesn't help, you can open a dispute in the app on the transaction: tap "Something's wrong" > "Dispute". Disputes must be raised within 120 days of the payment.
+
+  - intent: reverted_card_payment?
+    title: A card payment was reverted
+    body: |
+      A payment can be reverted (cancelled) when the merchant cancels it or does not confirm it in time. The reserved money then returns to your balance.
+
+      If you still owe the merchant, they may charge you again. If the reverted payment is shown but your balance did not increase, contact us.
+
+  - intent: supported_cards_and_currencies
+    title: Supported cards and currencies for top-up
+    body: |
+      You can top up with Visa or Mastercard debit and credit cards issued in supported countries. American Express is not supported.
+
+      Top-ups are possible in USD, EUR and GBP; other currencies can be exchanged in the app.
+
+  - intent: terminate_account
+    title: Closing your account
+    body: |
+      Before closing, withdraw or transfer your remaining balance and cancel any direct debits. Then go to Profile > Close account and follow the steps.
+
+      If you have a paid plan, it is cancelled at the end of the current billing month. Your data is kept as required by law.
+
+  - intent: top_up_by_bank_transfer_charge
+    title: Fees for top-up by bank transfer
+    body: |
+      Topping up by bank transfer is free. Your other bank may charge you for sending the transfer.
+
+      Use the account details shown in Account > Details as the transfer destination.
+
+  - intent: top_up_by_card_charge
+    title: Fees for top-up by card
+    body: |
+      Top-ups with cards issued in supported countries are free. Top-ups with cards issued elsewhere, or with business or commercial cards, have a 0.7% fee.
+
+      The fee is shown before you confirm the top-up.
+
+  - intent: top_up_by_cash_or_cheque
+    title: Topping up with cash or a cheque
+    body: |
+      You can deposit cash at partner Post Office locations using the barcode in Account > Top up > Cash. A 1% fee applies, minimum 1 USD.
+
+      We accept cheques sent by post; they take up to 3 working days to clear.
+
+  - intent: top_up_failed
+    title: My top-up failed
+    body: |
+      A top-up can fail if your card issuer declined it, the card is not supported, the card details are wrong, or the top-up would exceed your limits.
+
+      Try again, check with your card issuer, or top up by bank transfer instead.
+
+  - intent: top_up_limits
+    title: Top-up limits
+    body: |
+      You can top up up to 10,000 USD per day and 30,000 USD per month by card. Bank-transfer top-ups have no fixed limit but large amounts may require a source-of-funds check.
+
+      Your current limits are shown in Account > Limits.
+
+  - intent: top_up_reverted
+    title: My top-up was reverted
+    body: |
+      A top-up is reverted when your card issuer cancels the authorisation or our security checks reject it. The money is released back to your card, usually within 5 working days depending on your card issuer.
+
+      Try topping up with another card or by bank transfer.
+
+  - intent: topping_up_by_card
+    title: How to top up by card
+    body: |
+      Go to Account > Top up > Card, enter or select your debit or credit card, choose the amount and confirm. Most card top-ups are instant.
+
+      You may be asked to confirm the payment with your card issuer (3-D Secure).
+
+  - intent: transaction_charged_twice
+    title: I was charged twice
+    body: |
+      Sometimes a merchant places a temporary authorisation and then a final charge, which can look like a duplicate; the pending one usually disappears within 7 days.
+
+      If both payments are completed, contact the merchant first. If they cannot help, open a dispute in the app on the duplicate transaction.
+
+  - intent: transfer_fee_charged
+    title: Fees on transfers
+    body: |
+      Domestic transfers are free. International transfers have a fee of 0.3% plus 1 USD, shown before you confirm.
+
+      Intermediary banks may deduct their own fees from international transfers, so the recipient might receive slightly less.
+
+  - intent: transfer_into_account
+    title: Transferring money into my account
+    body: |
+      To add money from another bank, send a bank transfer to the account details in Account > Details, or top up by card for an instant top-up.
+
+      Transfers from other customers of our bank are instant.
+
+  - intent: transfer_not_received_by_recipient
+    title: Recipient has not received my transfer
+    body: |
+      Domestic transfers usually arrive within 1 working day and international transfers within 3 working days. Check that the transfer status is "Completed".
+
+      If it is completed but the recipient hasn't received it, share the transfer confirmation (from the transaction screen) with them for their bank to trace. If more than 5 working days have passed, contact us.
+
+  - intent: transfer_timing
+    title: How long transfers take
+    body: |
+      Between customers of our bank: instant. Domestic transfers: same day or next working day. International transfers: 1 to 3 working days depending on the currency and country.
+
+      Transfers made on weekends or holidays are processed on the next working day.
+
+  - intent: unable_to_verify_identity
+    title: Problems verifying my identity
+    body: |
+      Verification often fails because the photo is blurry, has glare, is cropped, or the document has expired. Use good lighting, place the document on a dark surface and make sure all four corners are visible.
+
+      You can retry from Profile > Verify identity. If it fails three times, contact us in chat and an agent will review it manually.
+
+  - intent: verify_my_identity
+    title: How to verify my identity
+    body: |
+      Go to Profile > Verify identity, take a photo of a valid passport, national ID card or driving licence, and then take a short selfie video.
+
+      Most verifications are completed within a few minutes; some need a manual review that can take up to 1 working day.
+
+  - intent: verify_source_of_funds
+    title: Verifying the source of funds
+    body: |
+      For large deposits we are legally required to ask where the money comes from. Upload a document such as a payslip, bank statement, sale contract or inheritance letter in the app when requested.
+
+      We review documents within 2 working days.
+
+  - intent: verify_top_up
+    title: Verifying a top-up card
+    body: |
+      When you top up with a new card, we may place a small temporary charge with a 4-digit code in the description. Enter that code in the app to verify the card.
+
+      The temporary charge is refunded automatically within a few days.
+
+  - intent: virtual_card_not_working
+    title: My virtual card is not working
+    body: |
+      Check that the virtual card is not frozen, that online payments are enabled in Cards > Security, and that you entered the correct expiry date and CVV.
+
+      Some merchants don't accept virtual cards for subscriptions or deposits. If it still fails, create a new virtual card.
+
+  - intent: visa_or_mastercard
+    title: Visa or Mastercard
+    body: |
+      We issue both Visa and Mastercard debit cards depending on your country of residence. You can see which network your card uses on the card itself and in the app.
+
+      You cannot choose the network when ordering.
+
+  - intent: why_verify_identity
+    title: Why do I need to verify my identity
+    body: |
+      As a regulated financial institution we must verify the identity of every customer to prevent fraud, money laundering and identity theft.
+
+      Verification also protects you: it makes it much harder for someone else to open an account in your name.
+
+  - intent: wrong_amount_of_cash_received
+    title: ATM gave me the wrong amount of cash
+    body: |
+      If the ATM gave you less cash than requested, keep the receipt and report it in the app on the withdrawal: "Something's wrong" > "Wrong amount of cash".
+
+      We will contact the ATM operator to investigate; this usually takes up to 10 working days, after which any missing money is refunded.
+
+  - intent: wrong_exchange_rate_for_cash_withdrawal
+    title: Wrong exchange rate on a cash withdrawal
+    body: |
+      Foreign ATM withdrawals use the card network's exchange rate. If the ATM offered to convert the amount for you, its rate is usually worse – always choose to be charged in the local currency.
+
+      Withdrawals beyond your free allowance also include our withdrawal fee, which can make the rate look different.

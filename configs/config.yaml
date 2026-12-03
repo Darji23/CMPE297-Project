@@ -1,0 +1,147 @@
+# ---------------------------------------------------------------------------
+# SupportPilot – single source of truth for every pipeline stage.
+# Any value can be overridden from the CLI with  --set key.subkey=value
+# ---------------------------------------------------------------------------
+project:
+  name: supportpilot
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  kb_file: data/kb/help_center.yaml
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs
+  cache_dir: .cache
+
+data:
+  # Banking77 (PolyAI, CC-BY-4.0). Official CSVs from the authors' GitHub repo.
+  train_url: https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv
+  test_url: https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv
+  val_size: 0.10            # carved from the official train split, stratified by intent
+  min_chars: 3
+  max_chars: 512
+  expected_num_labels: 77
+
+augmentation:
+  enabled: true
+  method: eda               # eda (offline, free) | none
+  n_aug_per_example: 1      # 1 synthetic copy per training sentence
+  p_swap: 0.1
+  p_delete: 0.1
+  p_synonym: 0.1
+
+baseline:
+  max_features: 50000
+  ngram_range: [1, 2]
+  C: 10.0
+
+transformer:
+  model_name: distilbert-base-uncased
+  max_length: 64            # >99% of Banking77 queries are shorter than 64 word-pieces
+  epochs: 4
+  batch_size: 32
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  label_smoothing: 0.1
+  early_stopping_patience: 2
+  fp16: auto                # auto = use fp16 only when a CUDA GPU is present
+  max_train_samples: null   # set e.g. 500 for a quick CPU run
+  register_model: true
+
+tuning:
+  n_trials: 8
+  subset_size: 3000         # train on a subset during the sweep to keep it under ~15 min on a T4
+  epochs: 2
+  search_space:
+    learning_rate: [1.0e-5, 1.0e-4]
+    batch_size: [16, 32, 64]
+    weight_decay: [0.0, 0.1]
+    label_smoothing: [0.0, 0.2]
+
+llm:
+  # Any OpenAI-compatible endpoint. Provider-specific settings (models, limits, prices) live under
+  # providers.<name> and override the generic values below.
+  provider: fireworks       # fireworks | github | gemini | groq | mock
+  temperature: 0.2
+  max_tokens: 600
+  max_retries: 5
+  min_seconds_between_calls: 0.0
+  cache: true               # identical requests are answered from disk -> re-runs cost $0
+  budget_usd: 3.0           # hard cap on total spend per provider (tracked in .cache/llm/spend.json)
+
+providers:
+  fireworks:
+    # Serverless models, pay per token (USD per 1M tokens: [input, output]).
+    # Run `python -m supportpilot llm-check` first: it confirms each model exists and answers
+    # (cost < $0.001) and lists alternatives if a model has been retired.
+    base_url: https://api.fireworks.ai/inference/v1
+    api_key_env: FIREWORKS_API_KEY
+    responder_model: accounts/fireworks/models/glm-5p3-flash        # vision-capable, cheap
+    judge_model: accounts/fireworks/models/minimax-m3p1-flash       # different model family = less self-preference bias
+    vision_model: accounts/fireworks/models/glm-5p3-flash
+    max_tokens: 1500          # head-room in case a model emits hidden reasoning tokens
+    min_seconds_between_calls: 0.2
+    prices:
+      accounts/fireworks/models/glm-5p3-flash: [0.15, 0.50]
+      accounts/fireworks/models/minimax-m3p1-flash: [0.15, 0.60]
+      accounts/fireworks/models/gpt-oss-120b: [0.15, 0.60]
+      accounts/fireworks/models/deepseek-v3p1: [0.56, 1.68]
+    default_price: [1.0, 3.0]  # conservative estimate for models not listed above
+    extra_body: {}             # provider-specific options, e.g. {reasoning_effort: low}
+  github:
+    base_url: https://models.github.ai/inference
+    api_key_env: GITHUB_TOKEN
+    responder_model: openai/gpt-4o-mini
+    judge_model: openai/gpt-4.1-mini
+    vision_model: openai/gpt-4o-mini
+    min_seconds_between_calls: 4.5   # free tier ~15 requests/minute
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    responder_model: gemini-2.5-flash
+    judge_model: gemini-2.5-flash
+    vision_model: gemini-2.5-flash
+    min_seconds_between_calls: 6.0
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    responder_model: llama-3.3-70b-versatile
+    judge_model: llama-3.3-70b-versatile
+    vision_model: meta-llama/llama-4-scout-17b-16e-instruct
+    min_seconds_between_calls: 2.0
+  mock:
+    responder_model: mock-responder
+    judge_model: mock-judge
+    vision_model: mock-vision
+
+rag:
+  embedder: sentence-transformers/all-MiniLM-L6-v2   # or "tfidf" (no download, used in tests)
+  top_k: 3
+  intent_boost: 0.25        # score bonus for chunks whose article matches the predicted intent
+  use_intent_boost: true
+
+agents:
+  escalate_below_confidence: 0.40   # classifier confidence threshold
+  escalate_below_judge: 3           # judge score (1-5) threshold for faithfulness
+  max_regenerations: 1              # responder retries once if the judge rejects the answer
+
+evaluation:
+  zero_shot_samples: 300    # LLM zero-shot classification sample (~$0.10 on Fireworks)
+  rag_eval_samples: 60      # queries x 2 variants for the RAG / agent auto-evaluation (~$0.25)
+  quality_gate:
+    baseline_macro_f1: 0.80
+    transformer_macro_f1: 0.88
+    retrieval_hit_at_k: 0.85
+    judge_faithfulness: 3.5
+
+serving:
+  # Where the app gets intent predictions from:
+  #   local   -> models/intent_classifier (fine-tuned DistilBERT), falls back to baseline
+  #   hub     -> a Hugging Face Hub repo id in serving.hub_model_id
+  #   lambda  -> the AWS Lambda Function URL in env INTENT_API_URL
+  #   baseline-> TF-IDF + LogReg only
+  intent_source: local
+  hub_model_id: null

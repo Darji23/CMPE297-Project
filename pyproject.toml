@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supportpilot"
+version = "0.1.0"
+description = "SupportPilot: multi-agent RAG assistant for banking customer support (CMPE 297 project)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Abhishek Darji" },
+  { name = "Aniket Anil Naik" },
+]
+
+[project.scripts]
+supportpilot = "supportpilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B008"]
