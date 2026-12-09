@@ -15,8 +15,8 @@ It also accepts screenshots (multimodal). The full MLOps lifecycle runs on free 
 |---|---|
 | 🚀 Live demo app | https://cmpe297-project-kt6kuyubzr9ffrkxjdvaac.streamlit.app/ |
 | 🤗 Model card (Hugging Face Hub) | https://huggingface.co/AbhishekDarji/supportpilot-intent-distilbert |
-| 🎬 15-min presentation video | `<VIDEO_LINK>` (also in [presentation/](presentation/)) |
-| 📊 Slide deck | [presentation/SupportPilot_Presentation.pptx](presentation/SupportPilot_Presentation.pptx) (PDF copy alongside) |
+| 🎬 15-min presentation video | `<VIDEO_LINK>` |
+| 📊 Slide deck | [Click Here]([presentation/SupportPilot_Presentation.pptx](https://docs.google.com/presentation/d/1g-sTJE9G-icS4ZiWdECdw3jbOJzco9jr/edit?usp=sharing&ouid=112596860923378988724&rtpof=true&sd=true)) |
 | 📝 Report | [docs/report/REPORT.md](docs/report/REPORT.md) |
 
 ---
