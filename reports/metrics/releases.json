@@ -1,0 +1,12 @@
+[
+  {
+    "repo": "AbhishekDarji/supportpilot-intent-distilbert",
+    "tag": "v20261209-0929",
+    "commit": "da2d9950a72f64637a54462f72ebe6795032461c",
+    "url": "https://huggingface.co/AbhishekDarji/supportpilot-intent-distilbert",
+    "git_sha": "5ccd8f5",
+    "data_sha": "9c36f11beee2",
+    "test_macro_f1": 0.9323538339677312,
+    "released_at": "2026-12-09T09:29:47.705614+00:00"
+  }
+]
