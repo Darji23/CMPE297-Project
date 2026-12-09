@@ -138,10 +138,11 @@ evaluation:
     judge_faithfulness: 3.5
 
 serving:
-  # Where the app gets intent predictions from:
-  #   local   -> models/intent_classifier (fine-tuned DistilBERT), falls back to baseline
-  #   hub     -> a Hugging Face Hub repo id in serving.hub_model_id
-  #   lambda  -> the AWS Lambda Function URL in env INTENT_API_URL
-  #   baseline-> TF-IDF + LogReg only
+  # Where the app gets intent predictions from (env INTENT_SOURCE overrides):
+  #   local    -> models/intent_classifier (fine-tuned DistilBERT), falls back to baseline
+  #   hub      -> the released model on the Hugging Face Hub (production / Streamlit Cloud)
+  #   baseline -> TF-IDF + LogReg only
+  #   lambda   -> optional AWS Lambda Function URL in env INTENT_API_URL (see aws/)
   intent_source: local
-  hub_model_id: null
+  hub_model_id: null        # e.g. <hf-username>/supportpilot-intent-distilbert (or env HF_MODEL_ID)
+  hub_revision: null        # pin a release tag, e.g. v20261208-1530 (or env HF_MODEL_REVISION)

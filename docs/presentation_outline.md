@@ -13,9 +13,9 @@
 | 9 | Calibration & escalation threshold (reliability + selective prediction) | Abhishek | 0:45 |
 | 10 | RAG + agents: retrieval, responder, judge, policy; AgentOps traces | Aniket | 1:00 |
 | 11 | Auto-evaluation: hit@k, judge scores, RAG vs no-RAG ablation, latency | Aniket | 1:15 |
-| 12 | MLOps pipeline: MLflow, TensorBoard, GitHub Actions CI/CT, quality gate | Aniket | 1:00 |
-| 13 | Deployment: AWS S3 + Lambda, Streamlit app (cost = $0) | Aniket | 0:45 |
-| 14 | **Live demo** (app: 3 queries incl. screenshot + out-of-domain escalation; Lambda curl; MLflow UI) | Both | 2:00 |
+| 12 | MLOps pipeline: MLflow, TensorBoard, tests, quality gate | Aniket | 1:00 |
+| 13 | Deployment: gated release to the Hugging Face Hub (model card, tags), Streamlit Cloud app (cost = $0) | Aniket | 0:45 |
+| 14 | **Live demo** (app: 3 queries incl. screenshot + out-of-domain escalation; Hugging Face model page; MLflow UI) | Both | 2:00 |
 | 15 | Monitoring & drift report; failure modes | Aniket | 0:45 |
 | 16 | Conclusions, future work (Bedrock, active learning), contributions table | Both | 0:30 |
 

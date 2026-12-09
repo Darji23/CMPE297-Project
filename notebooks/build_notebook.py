@@ -27,8 +27,8 @@ md("""
 
 This notebook is the **runnable, end-to-end record** of the project: it re-trains every model, evaluates it,
 visualises all metrics and runs the multi-agent RAG workflow. All heavy logic lives in the `supportpilot`
-Python package (`src/supportpilot/`) so that *the same code* runs in this notebook, in the GitHub Actions
-pipeline, in the Streamlit app and on AWS Lambda — a core MLOps principle (no notebook-only code paths).
+Python package (`src/supportpilot/`) so that *the same code* runs in this notebook, in the command-line
+pipeline and in the deployed Streamlit app — a core MLOps principle (no notebook-only code paths).
 
 | | |
 |---|---|
@@ -212,7 +212,7 @@ md("""
 ### Why these choices
 | Choice | What we used | Why |
 |---|---|---|
-| **Architecture** | `distilbert-base-uncased` (66M params) + linear classification head | Knowledge-distilled BERT: ~97% of BERT-base accuracy, 40% smaller, 60% faster (Sanh et al., 2019). Fits a free T4 and an AWS Lambda container; CPU inference ≈ 10–20 ms. |
+| **Architecture** | `distilbert-base-uncased` (66M params) + linear classification head | Knowledge-distilled BERT: ~97% of BERT-base accuracy, 40% smaller, 60% faster (Sanh et al., 2019). Fits a free T4 and serves on a CPU-only Streamlit Cloud instance; CPU inference ≈ 10–20 ms. |
 | **Alternatives considered** | BERT-base, RoBERTa-base, sentence-embedding + LR, LLM zero-shot | BERT/RoBERTa: ~1 pt better on Banking77 in the literature but 2× slower/larger. LLM zero-shot: no training but expensive per query and weaker on fine-grained labels (see §6). |
 | **Loss function** | Cross-entropy with **label smoothing ε = 0.1** | Standard for single-label multi-class. Smoothing reduces over-confidence, giving better-calibrated probabilities — important because the agent escalates when confidence is low. |
 | **Output activation** | Softmax over 77 logits | Produces a probability distribution (mutually exclusive intents). |
@@ -367,13 +367,13 @@ md("""
 | Data versioning & validation | `supportpilot data` → SHA-256 manifest in git, schema/content checks |
 | Experiment tracking & registry | MLflow (local SQLite or DagsHub), registered models `supportpilot-baseline`, `supportpilot-intent-distilbert` |
 | Dashboards | TensorBoard (training + evaluation figures), MLflow UI, Streamlit metrics tabs |
-| CI | GitHub Actions `ci.yml`: ruff + pytest (mock LLM) + offline pipeline + quality gate |
-| CT pipeline | GitHub Actions `ml-pipeline.yml`: data → baselines → train → zero-shot → evaluate → RAG auto-eval → monitor → gate → deploy |
-| Model serving | AWS Lambda container (Function URL) + S3 artefact store; Streamlit app (Community Cloud / HF Spaces) |
-| Monitoring | Prediction logs (app `logs/traces.jsonl`, Lambda → CloudWatch), drift report, live judge scores |
+| Testing | ruff + pytest (mock LLM, offline) |
+| Pipeline | `make pipeline`: data → baselines → train → zero-shot → evaluate → RAG auto-eval → monitor → gate; deploy only after the gate passes |
+| Model registry & serving | `supportpilot hub-upload`: gated release to the Hugging Face Hub (model card, tag); Streamlit Community Cloud serves the pinned revision |
+| Monitoring | Prediction logs (app `logs/traces.jsonl`), drift report, live judge scores |
 | AgentOps | Per-step traces, token/latency metering, response cache, rate limiting, judge-gated regeneration and escalation |
 
-Run the quality gate exactly as CI does:
+Run the quality gate (the same check we run before every deploy):
 """)
 code("!python -m supportpilot gate")
 

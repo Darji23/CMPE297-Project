@@ -16,8 +16,8 @@ We compare the fine-tuned classifier against a TF-IDF baseline and zero-shot LLM
 with Optuna and analyse calibration to choose the escalation threshold. The fine-tuned model reaches […] macro-F1
 on the held-out test set versus […] for TF-IDF and […] for zero-shot. Intent-aware retrieval achieves hit@3 of
 […], and RAG raises judged faithfulness from […] to […] compared with the same LLM without retrieval. The whole
-lifecycle — data validation and versioning, experiment tracking, CI/CT with quality gates, serverless
-deployment on AWS Lambda and drift monitoring — runs on free tiers plus under one dollar of LLM credits.
+lifecycle — data validation and versioning, experiment tracking, automated tests with a metric quality gate, gated model
+releases to the Hugging Face Hub, a public Streamlit deployment and drift monitoring — runs on free tiers plus under one dollar of LLM credits.
 
 ## 1. Introduction
 [Problem; why accuracy *and* faithfulness matter in banking; why a single LLM prompt is not enough
@@ -49,7 +49,7 @@ schedule, regularisation), Optuna search space.
 4.3 Retrieval: chunking, embeddings, intent boost.
 4.4 Agents & policy: prompts, judge, regeneration, escalation threshold choice.
 4.5 Multimodal input: vision step.
-4.6 MLOps / AgentOps: tracking, CI/CT, quality gate, deployment, monitoring, tracing, cost control.
+4.6 MLOps / AgentOps: tracking, testing, quality gate, deployment, monitoring, tracing, cost control.
 
 ## 5. Experiments and results
 5.1 Classifier comparison (table + `model_comparison.png`).

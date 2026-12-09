@@ -9,7 +9,7 @@ SupportPilot answers banking-support questions for a **fictional bank**. It work
 4. **checks its own answer** with an **LLM-as-a-judge** from a different model family (MiniMax-M3.1-Flash), and
 5. **escalates to a human** when unsure.
 
-It also accepts screenshots (multimodal). The full MLOps lifecycle runs on free tiers plus less than $1 of Fireworks credits: data versioning, MLflow, TensorBoard, Optuna, GitHub Actions CI/CT, an AWS Lambda + S3 deployment and drift monitoring.
+It also accepts screenshots (multimodal). The full MLOps lifecycle runs on free tiers plus less than $1 of Fireworks credits: data versioning, MLflow, TensorBoard, Optuna, automated tests with a quality gate, gated model releases to the Hugging Face Hub, a public Streamlit Cloud deployment and drift monitoring.
 
 | Deliverable | Link |
 |---|---|
@@ -86,12 +86,12 @@ All figures are in [reports/figures/](reports/figures/). Dashboards: `make tenso
 
 ## 4. How to run it (step by step)
 
-**Cost:** about $0.09 of Fireworks credits for all LLM calls in our full run (zero-shot ≈ $0.04); everything else uses free tiers. Spending is metered per call and capped by `llm.budget_usd` (default $3) in [configs/config.yaml](configs/config.yaml); `python -m supportpilot llm-check` shows the total so far. The only AWS item that can cost money is ECR image storage beyond 500 MB (about $0.10/month); `aws/teardown.sh` deletes everything.
+**Cost:** about $0.09 of Fireworks credits for all LLM calls in our full run (zero-shot ≈ $0.04); everything else uses free tiers. Spending is metered per call and capped by `llm.budget_usd` (default $3) in [configs/config.yaml](configs/config.yaml); `python -m supportpilot llm-check` shows the total so far.
 
 ### 4.0 Prerequisites
 - Python 3.10–3.13, git
 - A **Fireworks AI API key** (https://fireworks.ai/account/api-keys).
-- For deployment only: an AWS account, AWS CLI v2 and Docker Desktop.
+- For deployment only: free accounts on **Hugging Face** (huggingface.co) and **Streamlit Community Cloud** (share.streamlit.io), and this repo pushed to GitHub.
 
 ### 4.1 Local setup
 ```bash
@@ -119,36 +119,63 @@ The easiest path is to run **the whole notebook in Colab** with a T4 GPU and you
 
 **Models:** set per role (responder / judge / vision) under `providers.fireworks` in [configs/config.yaml](configs/config.yaml). If `llm-check` reports a model as unavailable (Fireworks retires models over time), it prints currently listed alternatives; paste one in and add its price. Every response is cached in `.cache/llm/`, so re-runs are free. Switching to another provider (GitHub Models, Gemini, Groq) is one line: `llm.provider`.
 
-### 4.3 Demo app
+### 4.3 Demo app (local)
 ```bash
 python -m streamlit run app/streamlit_app.py
 ```
 (`python -m` makes sure the venv's Streamlit is used, not a globally installed one.)
-To deploy it free on **Streamlit Community Cloud** (share.streamlit.io):
-1. Choose New app, select this repo, and set the main file to `app/streamlit_app.py`.
-2. Under Advanced settings ▸ Secrets, add `FIREWORKS_API_KEY = "..."`.
-3. To serve DistilBERT predictions, also add `INTENT_SOURCE = "lambda"` and `INTENT_API_URL = "<your Lambda URL>"`. Otherwise the app uses the committed TF-IDF model.
 
-### 4.4 AWS deployment (S3 + ECR + Lambda)
-```bash
-aws configure            # access key of an IAM user, region us-east-1
-bash aws/deploy.sh       # prints the public Function URL
-curl -s -X POST "$URL" -H 'Content-Type: application/json' -d '{"text":"my card has not arrived"}'
-bash aws/teardown.sh     # after grading
+### 4.4 Deployment: Hugging Face Hub + Streamlit Community Cloud ($0)
+
 ```
-First set an AWS Budget alarm at $1 (Billing ▸ Budgets ▸ Create budget ▸ Zero-spend template).
+models/intent_classifier ──hub-upload (gated)──► Hugging Face Hub  (model registry: versioned commits, tags, model card)
+                                                        │
+GitHub repo ──────────────────────────────► Streamlit Community Cloud  (public app; downloads the tagged model at startup)
+```
 
-### 4.5 CI/CT on GitHub
-- `ci.yml` runs on every push: ruff, pytest, an offline pipeline run on real data, and the quality gate.
-- `ml-pipeline.yml` runs from Actions ▸ *ML pipeline* ▸ Run workflow. It covers data → baselines → (optional CPU fine-tune) → zero-shot → evaluate → LLM-judge eval → monitoring → gate → (optional AWS deploy), and uploads reports as artifacts. Add the repo secret `FIREWORKS_API_KEY` for its LLM steps (≈ $0.05 per run).
-- For the optional deploy step, add the repo secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+**Step 1 – release the model to the Hugging Face Hub.** Create a free account at huggingface.co, then go to Settings ▸ Access Tokens and create a token with **Write** permission.
+```bash
+hf auth login
+python -m supportpilot hub-upload --repo <hf-username>/supportpilot-intent-distilbert
+```
+`hub-upload` first runs the quality gate and refuses to release if any metric is below its threshold. It then:
+- writes a model card with the test metrics, hyperparameters, data hash and git commit;
+- uploads the model as one Hub commit;
+- tags it `v<date-time>`;
+- records the release in `reports/metrics/releases.json`.
+
+To test the released model locally:
+```bash
+INTENT_SOURCE=hub HF_MODEL_ID=<hf-username>/supportpilot-intent-distilbert python -m supportpilot ask "my card has not arrived"
+```
+
+**Step 2 – deploy the app on Streamlit Community Cloud.**
+1. Push this repo to GitHub (public).
+2. On share.streamlit.io, choose **Create app** ▸ *Deploy a public app from GitHub*, select the repo and branch `main`, and set the main file to `app/streamlit_app.py`.
+3. Under **Advanced settings**, set Python to 3.11. Then add these **Secrets**:
+   ```toml
+   FIREWORKS_API_KEY = "..."
+   INTENT_SOURCE = "hub"
+   HF_MODEL_ID = "<hf-username>/supportpilot-intent-distilbert"
+   HF_MODEL_REVISION = "<tag printed by hub-upload>"   # optional: pins the exact release
+   ```
+4. Click **Deploy**. The first start takes a few minutes while it installs PyTorch and downloads the model. The sidebar then shows `Intent classifier backend: distilbert (Hugging Face Hub)`.
+
+**Releasing a new model version:** retrain, run `hub-upload` again, then change `HF_MODEL_REVISION` in the app's secrets to the new tag. To roll back, set it to the previous tag.
+
+*Optional alternative:* `aws/` contains a Dockerfile and scripts that deploy the same classifier as an AWS Lambda API (S3 + ECR + Lambda). We don't use it for our deployment; it is kept as a documented production alternative.
+
+### 4.5 Tests and quality gate
+- `make lint test` runs ruff and the offline test suite (mock LLM, no API key needed).
+- `python -m supportpilot gate` checks the saved metrics against the thresholds in `configs/config.yaml` (classifier macro-F1, retrieval hit@3, judge faithfulness) and exits with an error if any is below its threshold. `hub-upload` runs it automatically before every release.
+- `make pipeline` runs every stage in order: data → baselines → train → zero-shot → evaluate → RAG eval → simulate → monitor → gate.
 
 ---
 
 ## 5. Repository structure
 ```
 ├── app/streamlit_app.py        demo app (chat, agent trace, metrics, monitoring tabs)
-├── aws/                        Lambda handler + Dockerfile, deploy.sh, teardown.sh
+├── aws/                        optional: AWS Lambda serving alternative (not used for our deployment)
 ├── configs/config.yaml         single source of truth for all hyperparameters
 ├── data/kb/help_center.yaml    77 help-centre articles (fictional bank)
 ├── data/processed/             versioned splits + manifest.json (SHA-256)
@@ -159,9 +186,8 @@ First set an AWS Budget alarm at $1 (Billing ▸ Budgets ▸ Create budget ▸ Z
 ├── reports/                    figures, metrics, TensorBoard logs, monitoring
 ├── src/supportpilot/           the package: data, augment, baseline, train, tune, evaluate,
 │                               visualize, metrics, llm, rag, agents, classifier, rag_eval,
-│                               monitoring, tracking, cli
+│                               monitoring, tracking, hub, cli
 ├── tests/                      unit + offline end-to-end tests (mock LLM)
-└── .github/workflows/          ci.yml, ml-pipeline.yml
 ```
 
 ## 6. Tech stack and cost
@@ -171,14 +197,14 @@ First set an AWS Budget alarm at $1 (Billing ▸ Budgets ▸ Create budget ▸ Z
 | Training | Hugging Face Transformers on a Colab T4 | $0 |
 | Embeddings | sentence-transformers `all-MiniLM-L6-v2` | $0 |
 | Tracking | MLflow (SQLite or DagsHub), TensorBoard, Optuna | $0 |
-| CI/CT | GitHub Actions | $0 (public repo) |
-| Serving | AWS Lambda + S3 (free tier), Streamlit Community Cloud | ≈ $0 |
+| Testing | pytest + ruff + metric quality gate | $0 |
+| Model registry & serving | Hugging Face Hub (versioned, tagged releases) + Streamlit Community Cloud | $0 |
 
 ## 7. Team
 | Member | Main contributions |
 |---|---|
 | Abhishek Darji | data pipeline, EDA, baselines, DistilBERT fine-tuning, Optuna, metric visualisations, notebook |
-| Aniket Anil Naik | knowledge base, RAG, multi-agent workflow, LLM-judge evaluation, Streamlit app, AWS, CI/CD, monitoring |
+| Aniket Anil Naik | knowledge base, RAG, multi-agent workflow, LLM-judge evaluation, Streamlit app, Hugging Face + Streamlit Cloud deployment, tests, monitoring |
 
 Full breakdown: [docs/contributions.md](docs/contributions.md)
 

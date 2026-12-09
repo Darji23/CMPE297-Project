@@ -22,8 +22,6 @@ mlruns/
 mlartifacts/
 .cache/
 logs/
-ci_reports/
-ci_models/
 reports/tensorboard/*/events.out.tfevents.*.tmp
 
 # OS

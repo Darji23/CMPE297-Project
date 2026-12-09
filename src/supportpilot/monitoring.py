@@ -1,7 +1,7 @@
 """Production monitoring: data drift + prediction drift + quality signals.
 
 Reference window : the classifier's predictions on the held-out test set.
-Current window   : production requests logged by the app / Lambda (logs/traces.jsonl).
+Current window   : production requests logged by the app (logs/traces.jsonl).
 
 Checks (thresholds are conventional rules of thumb):
 * confidence drift – two-sample Kolmogorov–Smirnov test (alert if p < 0.01)

@@ -5,7 +5,7 @@ frontier models, pay-per-token. The project's whole LLM workload (zero-shot
 baseline + RAG/agent evaluation + demo) costs well under $1 of credits.
 
 Other providers use the same code path: GitHub Models (free tier), Gemini,
-Groq. ``provider: mock`` returns deterministic fake answers for tests/CI.
+Groq. ``provider: mock`` returns deterministic fake answers for tests.
 
 Each provider block in configs/config.yaml defines its own models per role
 (responder / judge / vision), rate limit, token budget and prices.

@@ -5,6 +5,7 @@ Pipeline order (see README / Makefile):
   simulate -> monitor          (production monitoring demo)
   ask "question"               (one query through the full agent workflow)
   llm-check                    (verify API key + configured models, prints spend so far)
+  hub-upload --repo user/name  (release the fine-tuned model to the Hugging Face Hub)
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from supportpilot.config import load_config
 
 
 def _gate(cfg: dict) -> int:
-    """CI quality gate: fail (exit 1) if a model is worse than the configured thresholds."""
+    """Quality gate: fail (exit 1) if a model is worse than the configured thresholds."""
     from supportpilot.config import p
 
     g = cfg["evaluation"]["quality_gate"]
@@ -54,7 +55,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="supportpilot", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["data", "baseline", "tune", "train", "zeroshot", "evaluate", "rag-eval",
-                                        "gate", "simulate", "monitor", "ask", "llm-check", "all-offline"])
+                                        "gate", "simulate", "monitor", "ask", "llm-check", "hub-upload", "all-offline"])
     ap.add_argument("text", nargs="?", help="question for `ask`")
     ap.add_argument("--config", default=None)
     ap.add_argument("--set", dest="overrides", action="append", default=[], help="override config, e.g. --set transformer.epochs=1")
@@ -63,6 +64,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--skip-llm", action="store_true", help="rag-eval: retrieval metrics only, no LLM calls")
     ap.add_argument("--image", default=None, help="ask: path to a screenshot to attach")
     ap.add_argument("-n", type=int, default=300, help="simulate: number of requests")
+    ap.add_argument("--repo", default=None, help="hub-upload: Hugging Face repo id, e.g. user/supportpilot-intent-distilbert")
+    ap.add_argument("--private", action="store_true", help="hub-upload: create the Hub repo as private")
+    ap.add_argument("--force", action="store_true", help="hub-upload: release even if the quality gate fails")
     args = ap.parse_args(argv)
     cfg = load_config(args.config, args.overrides)
     aug = False if args.no_aug else None
@@ -126,8 +130,14 @@ def main(argv: list[str] | None = None) -> None:
         from supportpilot.llm import check
 
         print(json.dumps(check(cfg), indent=2))
+    elif args.command == "hub-upload":
+        from supportpilot.hub import upload
+
+        if not args.repo:
+            ap.error("hub-upload needs --repo <hf-username>/<model-name>")
+        upload(cfg, args.repo, private=args.private, force=args.force)
     elif args.command == "all-offline":
-        # quick end-to-end check without GPU or API keys (used by CI)
+        # quick end-to-end check without GPU or API keys (smoke test)
         from supportpilot import baseline, data, evaluate, rag_eval
 
         data.prepare(cfg)

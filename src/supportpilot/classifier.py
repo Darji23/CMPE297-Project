@@ -1,9 +1,10 @@
-"""Intent-classifier inference wrapper used by the agent, the app and Lambda.
+"""Intent-classifier inference wrapper used by the agent and the app.
 
-Backends (config ``serving.intent_source``):
+Backends (config ``serving.intent_source``, or env INTENT_SOURCE):
   local    – fine-tuned DistilBERT in models/intent_classifier (falls back to baseline)
-  hub      – same model pulled from the Hugging Face Hub (serving.hub_model_id)
-  lambda   – HTTP call to the AWS Lambda Function URL in env INTENT_API_URL
+  hub      – the same model downloaded from the Hugging Face Hub
+             (env HF_MODEL_ID or config serving.hub_model_id) – used in production
+  lambda   – optional: HTTP call to an AWS Lambda Function URL in env INTENT_API_URL (see aws/)
   baseline – TF-IDF + Logistic Regression joblib
 """
 
@@ -31,13 +32,14 @@ class Prediction:
 class TransformerClassifier:
     backend = "distilbert"
 
-    def __init__(self, model_dir: str, max_length: int = 64):
+    def __init__(self, model_dir: str, max_length: int = 64, revision: str | None = None):
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         self.torch = torch
-        self.tok = AutoTokenizer.from_pretrained(model_dir)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_dir).eval()
+        kw = {"revision": revision} if revision else {}  # pin a Hub commit/tag for reproducible serving
+        self.tok = AutoTokenizer.from_pretrained(model_dir, **kw)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_dir, **kw).eval()
         self.labels = [self.model.config.id2label[i] for i in range(self.model.config.num_labels)]
         self.max_length = max_length
 
@@ -89,7 +91,12 @@ class IntentClassifier:
                 raise RuntimeError("INTENT_API_URL is not set")
             self.impl = LambdaClassifier(url)
         elif source == "hub":
-            self.impl = TransformerClassifier(cfg["serving"]["hub_model_id"], cfg["transformer"]["max_length"])
+            repo = os.environ.get("HF_MODEL_ID") or cfg["serving"].get("hub_model_id")
+            if not repo:
+                raise RuntimeError("Set HF_MODEL_ID (or serving.hub_model_id) to '<user>/<repo>' for intent_source=hub")
+            revision = os.environ.get("HF_MODEL_REVISION") or cfg["serving"].get("hub_revision") or None
+            self.impl = TransformerClassifier(repo, cfg["transformer"]["max_length"], revision=revision)
+            self.impl.backend = "distilbert (Hugging Face Hub)"
         elif source == "local" and (p(cfg, "models_dir") / "intent_classifier" / "config.json").exists():
             self.impl = TransformerClassifier(str(p(cfg, "models_dir") / "intent_classifier"),
                                               cfg["transformer"]["max_length"])

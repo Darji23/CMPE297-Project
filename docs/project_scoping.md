@@ -47,5 +47,5 @@ wrong timelines) create complaints and regulatory risk.
 |---|---|---|
 | 1 | data pipeline, EDA, baselines | knowledge base, retriever, LLM client |
 | 2 | DistilBERT fine-tuning, Optuna, metric visualisations | agents, LLM-judge, RAG evaluation, Streamlit app |
-| 3 | notebook documentation, report (methods/results) | AWS Lambda/S3, GitHub Actions, monitoring |
+| 3 | notebook documentation, report (methods/results) | Hugging Face + Streamlit Cloud deployment, tests, monitoring |
 | 3 | **together:** slide deck, 15-min video, final README |

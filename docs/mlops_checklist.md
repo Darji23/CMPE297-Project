@@ -13,17 +13,17 @@ Made-With-ML MLOps course to concrete artefacts in this repository.
 | Coding standards | ch. 10 Standards of coding | ruff config in `pyproject.toml`, type hints, docstrings |
 | Model measurement | ch. 11 Model measurement | `metrics.py` (macro-F1, top-3, ECE, log-loss), `visualize.py`, `reports/figures` |
 | Holding on to gains: drift & retraining | ch. 12 Holding on to your gains | `monitoring.py`, `reports/monitoring/`, low-confidence export → retrain |
-| Production code | ch. 14 Writing production code | `classifier.py` (uniform interface, fallbacks), `aws/lambda/handler.py` (input validation, logging) |
+| Production code | ch. 14 Writing production code | `classifier.py` (one interface over local / Hub / baseline backends, automatic fallback), `hub.py` (gated release) |
 | Quality & acceptance testing | ch. 15 Quality & acceptance testing | `tests/` (data, metrics, RAG, agents, pipeline), quality gate `supportpilot gate` |
-| Production infrastructure: artefact mgmt, serving | ch. 16 Production infrastructure | S3 versioned artefact store, ECR image, Lambda Function URL, model registry |
+| Production infrastructure: artefact mgmt, serving | ch. 16 Production infrastructure | Hugging Face Hub as versioned model registry (commit + tag + model card per release), MLflow registry for experiments, Streamlit Community Cloud serving a pinned model revision |
 | Data validation & versioning | MWML: Data, Versioning | `data.py` validation + SHA-256 `manifest.json` |
 | Experiment tracking | MWML: Experiment tracking | MLflow runs per stage, params/metrics/artefacts |
 | Hyper-parameter tuning | MWML: Tuning | `tune.py` (Optuna TPE) + `tuning_history.png` |
 | Evaluation (slices, calibration) | MWML: Evaluation | per-class F1, confusion pairs, reliability, selective prediction |
-| Serving | MWML: Serving | Lambda REST endpoint, Streamlit app |
-| Testing code/data/models | MWML: Testing | `tests/*`, CI |
-| CI/CD | MWML: CI/CD | `.github/workflows/ci.yml`, `.github/workflows/ml-pipeline.yml` |
-| Monitoring | MWML: Monitoring | `monitoring.py`, CloudWatch prediction logs |
+| Serving | MWML: Serving | Streamlit Cloud app loading the tagged Hub model (`INTENT_SOURCE=hub`) |
+| Testing code/data/models | MWML: Testing | `tests/*` (pytest), `make lint test` |
+| Pipeline automation & release gating | MWML: CI/CD | `make pipeline` (all stages in order), `supportpilot hub-upload` refuses to release when `gate` fails |
+| Monitoring | MWML: Monitoring | `monitoring.py`, per-request traces in `logs/traces.jsonl`, drift report |
 | Reproducibility | MWML: Reproducibility | single `configs/config.yaml`, seeds, `requirements*.txt`, Dockerfile |
 | Documentation | MWML: Documentation | README, model card, data card, notebook |
 

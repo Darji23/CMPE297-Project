@@ -2,7 +2,7 @@
 PY ?= python
 SP  = $(PY) -m supportpilot
 
-.PHONY: help llm-check setup test lint data baseline zeroshot tune train train-best evaluate rag-eval simulate monitor gate pipeline app mlflow tensorboard notebook deploy teardown clean
+.PHONY: help llm-check setup test lint data baseline zeroshot tune train train-best evaluate rag-eval simulate monitor gate pipeline app mlflow tensorboard notebook release aws-deploy aws-teardown clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n", $$1, $$2}'
@@ -49,7 +49,7 @@ simulate: ## simulate production traffic (no LLM)
 monitor: ## drift / monitoring report
 	$(SP) monitor
 
-gate: ## quality gate (same as CI)
+gate: ## metric quality gate (run before deploying)
 	$(SP) gate
 
 pipeline: data baseline train zeroshot evaluate rag-eval simulate monitor gate ## full pipeline
@@ -66,11 +66,14 @@ tensorboard: ## TensorBoard on http://localhost:6006
 notebook: ## regenerate the notebook from notebooks/build_notebook.py
 	$(PY) notebooks/build_notebook.py
 
-deploy: ## deploy classifier to AWS Lambda + S3
+release: ## gated model release to the Hugging Face Hub (make release HF_REPO=user/name)
+	$(SP) hub-upload --repo $(HF_REPO)
+
+aws-deploy: ## optional: deploy classifier to AWS Lambda + S3
 	bash aws/deploy.sh
 
-teardown: ## delete all AWS resources
+aws-teardown: ## optional: delete all AWS resources
 	bash aws/teardown.sh
 
 clean:
-	rm -rf .cache logs ci_reports ci_models .pytest_cache
+	rm -rf .cache logs .pytest_cache

@@ -10,8 +10,8 @@
 | RAG retriever & multi-agent workflow | Review | **Lead** |
 | LLM-as-a-judge auto-evaluation & ablations | Support | **Lead** |
 | Streamlit app | Support | **Lead** |
-| AWS deployment (S3, ECR, Lambda) | Support | **Lead** |
-| CI/CD (GitHub Actions), tests, quality gate | Shared | Shared |
+| Deployment (Hugging Face Hub release, Streamlit Cloud) | Support | **Lead** |
+| Tests and quality gate | Shared | Shared |
 | Monitoring & drift | Support | **Lead** |
 | Colab notebook documentation | **Lead** | Support |
 | Report | Methods & results (classifier) | Methods & results (RAG/agents), deployment |

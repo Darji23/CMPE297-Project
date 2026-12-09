@@ -1,4 +1,4 @@
-"""All plotting functions (matplotlib only, so it runs everywhere incl. CI).
+"""All plotting functions (matplotlib only, so it runs everywhere, incl. headless servers).
 
 Every function takes data + an output path and returns the matplotlib Figure,
 so the same figure can be saved to reports/figures, logged to TensorBoard

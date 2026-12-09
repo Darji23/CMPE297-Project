@@ -9,7 +9,7 @@
  └──────┬───────┘
         ▼
  ┌──────────────┐  77-way intent + confidence
- │ IntentAgent  │  fine-tuned DistilBERT  (local / HF Hub / AWS Lambda)
+ │ IntentAgent  │  fine-tuned DistilBERT  (released on the Hugging Face Hub)
  └──────┬───────┘
         ▼
  ┌──────────────┐  top-3 help articles, MiniLM embeddings
@@ -40,12 +40,12 @@
                                                │
                      RAG + agents ─► rag-eval (LLM-as-judge, hit@k, ablations)
                                                │
-                                    quality gate (CI) ──► deploy: S3 + ECR + Lambda, Streamlit
+                                    quality gate ──► release to Hugging Face Hub (tagged) ──► Streamlit Cloud app
                                                               │
                                     monitor (drift, escalation, live judge) ◄── production logs
                                                │
                                     low-confidence queries ─► relabel ─► retrain  (active learning loop)
 ```
 
-Near-zero cost: Colab T4 for training, Fireworks pay-per-token LLMs (< $1 total), GitHub Actions for CI/CT,
-MLflow + TensorBoard locally, Streamlit Community Cloud for the app, AWS Lambda/S3 free tier for serving.
+Near-zero cost: Colab T4 for training, Fireworks pay-per-token LLMs (< $1 total), pytest + quality gate for testing,
+MLflow + TensorBoard locally, Hugging Face Hub as the model registry, Streamlit Community Cloud for the public app.

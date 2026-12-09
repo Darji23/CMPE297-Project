@@ -3,7 +3,7 @@
 Design choices (explained in detail in the notebook, section "Why these choices"):
 * Model        : distilbert-base-uncased – 40% smaller / 60% faster than BERT-base
                  while keeping ~97% of its accuracy (Sanh et al., 2019). Fits a free
-                 Colab T4 and an AWS Lambda container.
+                 Colab T4 and serves on a CPU-only Streamlit Cloud instance.
 * Head         : linear layer over the [CLS] representation -> 77 logits -> softmax.
 * Loss         : cross-entropy with label smoothing 0.1 (better calibrated
                  confidences, which the escalation policy relies on).
@@ -186,7 +186,10 @@ def run(cfg: dict, use_augmented: bool | None = None) -> dict:
         tok.save_pretrained(out_dir)
         (out_dir / "labels.json").write_text(json.dumps(labels))
 
-        results = {"model": tag, "train_rows": len(train)}
+        results = {"model": tag, "train_rows": len(train),
+                   "hyperparameters": {k: cfg["transformer"][k] for k in (
+                       "model_name", "max_length", "epochs", "batch_size", "learning_rate", "weight_decay",
+                       "warmup_ratio", "label_smoothing")}}
         max_len = cfg["transformer"]["max_length"]
         for split in ("val", "test"):
             df = splits[split]

@@ -10,7 +10,7 @@
 | Our split | train 90% / val 10% (stratified, seed 42) of official train; official test untouched |
 | Preprocessing | whitespace normalisation; length filter 3–512 chars; de-duplication; removal of train rows that also appear in test (leakage) |
 | Augmentation | EDA (synonym replacement, random deletion, random swap; p=0.1; 1 copy per example), **train only** |
-| Versioning | `data/processed/manifest.json` – SHA-256 + row counts for every split, committed to git and uploaded to S3 per model version |
+| Versioning | `data/processed/manifest.json` – SHA-256 + row counts for every split, committed to git; its hash is written into each Hugging Face model release |
 | Known limitations | single domain (one neobank style), English only, short single-intent queries, some near-duplicate intents (e.g. `card_arrival` vs `card_delivery_estimate`), no real out-of-domain examples |
 | Personal data | none (queries are anonymised/synthetic in style) |
 
